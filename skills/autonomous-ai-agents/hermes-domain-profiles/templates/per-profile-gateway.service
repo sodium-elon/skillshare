@@ -1,0 +1,39 @@
+# Hermes Agent Gateway — Per-Profile systemd User Service Template
+#
+# Copy to ~/.config/systemd/user/hermes-gateway-<PROFILE>.service
+# Substitute <PROFILE> with the profile name (e.g., coder, sportscoach).
+#
+# After creating:
+#   systemctl --user daemon-reload
+#   systemctl --user enable hermes-gateway-<PROFILE>.service
+#   systemctl --user start hermes-gateway-<PROFILE>.service
+#
+# Verify reboot persistence:
+#   systemctl --user is-enabled hermes-gateway-<PROFILE>.service  # must say "enabled"
+#   loginctl show-user john --property=Linger                     # must say "Linger=yes"
+
+[Unit]
+Description=Hermes Agent Gateway - <PROFILE> Profile
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/home/john/.hermes/hermes-agent/venv/bin/python -m hermes_cli.main --profile <PROFILE> gateway run
+WorkingDirectory=/home/john/.hermes/profiles/<PROFILE>
+Environment="PATH=/home/john/.hermes/hermes-agent/venv/bin:/home/john/.hermes/hermes-agent/node_modules/.bin:/home/john/.hermes/node/bin:/home/john/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="VIRTUAL_ENV=/home/john/.hermes/hermes-agent/venv"
+Environment="HERMES_HOME=/home/john/.hermes/profiles/<PROFILE>"
+Restart=always
+RestartSec=5
+RestartForceExitStatus=75
+KillMode=mixed
+KillSignal=SIGTERM
+ExecReload=/bin/kill -USR1 $MAINPID
+TimeoutStopSec=210
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

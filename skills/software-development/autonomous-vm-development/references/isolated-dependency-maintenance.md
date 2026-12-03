@@ -1,0 +1,35 @@
+# Isolated dependency maintenance: trials versus authorized repairs
+
+## Scope and primary preservation
+
+- Explicit prepare-only/no-commit/no-push instructions override eventual landing authorization. Do not commit, push, deploy, or modify service settings.
+- Distinguish a read-only trial from FIX-and-VERIFY. A trial may report necessary migrations as outside its authority. An authorized repair must implement necessary source/config/test compatibility changes and continue through repairable failures; neither mode permits weakened checks.
+- Read ancestor/workspace/project guidance, maintained manifests, declared manager, security/release-age configuration, lifecycle hooks, build and test configs before changing anything.
+- Inspect primary branch/SHA/status, remote identity, and fresh remote main. Do not treat known legitimate modified CLAUDE.md or untracked AGENTS.md as blockers. When authorized, preserve exact external copies and SHA-256 hashes and integrate the current instruction contents into a clean sibling candidate as tracked project guidance. Do not gitignore, stash, delete, or overwrite primary files. Record whether new guidance is actually staged/tracked; a copied untracked file is not yet integrated into Git.
+- Stop for unexplained concurrent edits, not for already explained owned guidance. Never touch unrelated sibling feature worktrees. Base candidates on fresh authoritative remote main and recalculate applicable SemVer if it advances.
+- Inspect read-only GitHub deployment metadata as well as workflows. Absence of Actions is not proof that main pushes cannot deploy. Report settings visibility limits rather than treating 403/404 or missing metadata as proof of absence.
+
+## Updates and compatibility
+
+1. Discover all maintained actual manifests, excluding runtime/fixture copies. Run npm-check-updates explicitly for each. Include stable majors and preserve intentional manager/local-link/pin/security constraints. Exact version syntax alone does not establish an intentional hold: inspect rationale and introducing history before excluding it. For an existing prerelease dependency, do not blindly adopt the latest RC or assume stable-only policy makes an old alpha immutable. Under authorized repair scope, review upstream release notes, peer/API compatibility and the supported release channel; explicitly justify and pin any selected prerelease, then verify the final stack. A build against an intermediate dependency selection does not verify the final candidate.
+2. Patch-bump the application for maintenance, and independently bump changed releasable/workspace packages according to project policy. Synchronize lock metadata; do not invent a root version field if the lock format has none.
+3. Use and verify the declared package-manager version. Inspect dependency lifecycle permissions and hooks; worktrees can share hooks. Use --ignore-scripts where required, with narrowly inspected rebuilds if necessary.
+4. Refresh lock resolutions even for intentional floating specs such as latest and UI peer ranges. Manifest updates alone may leave stale peer snapshots and duplicate React instances. Check actual resolved graph.
+5. CI updates/re-resolution may require explicit --no-frozen-lockfile. Finish with an independent --frozen-lockfile --ignore-scripts consistency check. On pnpm 10, install --resolution-only --no-frozen-lockfile --strict-peer-dependencies --ignore-scripts exercises peer resolution; frozen installation alone can skip that work.
+6. Compare security/workspace config after installs. Reject unauthorized automatically added minimumReleaseAgeExclude entries and reverify the original release-age policy. Do not weaken security to obtain green gates.
+7. For compatibility failures, identify a tight red-capable loop before fixing; inspect installed source/types and minimal old/new differences. Add regressions for behavior changes. Choose the newest stable compatible chain from real peer/API evidence, not arbitrary old-version reversions. Document time-sensitive exceptions and their re-evaluation conditions.
+
+## Safe verification
+
+- Inspect actual scripts/config before running wrappers. Avoid env-profile loaders, ../srv writes, service restarts, DB commands, and predev hooks that kill ports. Do not start runtime services merely to verify compilation.
+- For Vite/Nitro run Vite directly with explicit candidate-local NITRO_OUTPUT_DIR, NODE_ENV=production, and intended preset. Keep node-server and Vercel outputs separate. Building a Vercel artifact is not deploying it; never run output-suggested deployment commands without permission.
+- Use an environment allowlist, unset real DB/Kodi/provider credentials, and mock integration boundaries. Check that imports do not initialize DB clients before executing a supposedly pure test. A clean environment alone does not stop application helpers from reading sibling env-profiles; sandbox/network-isolate when needed, hiding shared profiles rather than modifying them.
+- If pnpm run/exec attempts auto-install inside a read-only sandbox, invoke the equivalent installed local binary with the same arguments. For ESLint prefer the local node_modules/eslint/bin/eslint.js, not an incidental global version.
+- Run canonical noninteractive tests, lint without fixes, root and independently applicable workspace typechecks, full production-shaped builds, strict peers and frozen install. Config startup failure means tests did not execute. Preserve warnings explicitly rather than suppressing them.
+- Do not mutate source for a red demonstration while a background build/test reads the same tree. Wait for completion or use a separate fixture/worktree. After restoring a red mutation, re-run green and final gates.
+
+## Handoff discipline
+
+Create the requested JSON report early and update it after each gate, rather than leaving evidence assembly until tool/time exhaustion. Include base and final remote SHA, paths, versions, manager provenance, dependency deltas/exclusions, command exit codes/log hashes, red/green reproductions, warnings, isolation paths, deployment evidence/limits, primary preservation and no-commit/push/deploy flags. Hash every changed/new file, not just tracked git diff paths. Verify JSON parses and referenced files exist. Include narrow in-repo repeatable gates/maintenance docs when authorized. Never call the overall task complete if the required report, hashes or tracked guidance integration is missing; identify exact remaining deliverables.
+
+See [repair gate techniques](dependency-repair-gates.md) for illustrative TanStack/Vite/ESLint/pnpm compatibility evidence. Version observations are examples, not permanent exclusions. See [gate integrity and bounded closeout](dependency-maintenance-gate-integrity.md) for referenced-project typecheck regression fixtures, pnpm install/hook setting parity, independent nested lock ownership, deduplication, immutable attempt logs and controller-owned lock lifetime. See [output and redaction pitfalls](dependency-repair-output-and-redaction.md) when collecting execution evidence.
