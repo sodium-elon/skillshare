@@ -1,6 +1,11 @@
 {
   "version": 1,
   "entries": {
+    "_mattpocock-skills": {
+      "source": "https://github.com/mattpocock/skills.git",
+      "tracked": true,
+      "branch": "main"
+    },
     "alpharunner-garmin-run-import": {
       "source": "github.com/sodium-elon/alpharunner/skills/alpharunner-garmin-run-import",
       "type": "github-subdir",
@@ -51,6 +56,19 @@
         "references/dependency-maintenance.md": "sha256:8d76020a78b5e007ffc7c6f5dc6356d45862419c81b2f671f90073d68b356e39"
       }
     },
+    "finishing-a-development-branch": {
+      "source": "github.com/obra/superpowers/finishing-a-development-branch",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T19:26:35.433273773Z",
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "subdir": "skills/finishing-a-development-branch",
+      "version": "22f0b46",
+      "tree_hash": "3b1205aa5038c71946077dd63b9e71b447729e70",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "file_hashes": {
+        "SKILL.md": "sha256:8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65"
+      }
+    },
     "iptvchannels-maintenance": {
       "source": "github.com/johnroma/iptvchannels/skills/iptvchannels-maintenance",
       "type": "github-subdir",
@@ -63,6 +81,20 @@
       "file_hashes": {
         "SKILL.md": "sha256:88bb24ec79f736ea0f3eb823751c87a22f96a171a1ee360b860e2248ce585235",
         "references/dependency-maintenance.md": "sha256:4a1fbbe2e7ce40071cce7f6406bc55e82b9bc8947b301166641ebfc07e82afa9"
+      }
+    },
+    "loop-me": {
+      "source": "github.com/mattpocock/skills/loop-me",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T19:27:10.141175341Z",
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills/in-progress/loop-me",
+      "version": "58af1d7",
+      "tree_hash": "a0dfdc3562686d920900973b50289b36e2f7eafe",
+      "commit": "58af1d77d729302e277e034758973e42561a63f8",
+      "file_hashes": {
+        "SKILL.md": "sha256:e44d1cc3e760fb86ac42964c2a5f1fcac511715db50fb375f3f7be814de1eaa7",
+        "agents/openai.yaml": "sha256:b66fa10079957051be6a812f45e55b67ac394b71d5ba88349962b4c9205802c3"
       }
     },
     "music-domain": {
@@ -79,6 +111,39 @@
         "scripts/resolve_music.py": "sha256:ecd4cb3734715d4470ac7e5cb4066ee36a31cfddda386c461e7b4afb635d7d1b"
       },
       "layout": "directory"
+    },
+    "pnpm": {
+      "source": "github.com/antfu/skills/pnpm",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T19:28:14.306350281Z",
+      "repo_url": "https://github.com/antfu/skills.git",
+      "subdir": "skills/pnpm",
+      "version": "0ecc25a",
+      "tree_hash": "5d8584e5cf3696b44ee0dcbb3bcc859890a99001",
+      "commit": "0ecc25a6dcc805074133f7315fb6965450c70990",
+      "file_hashes": {
+        "GENERATION.md": "sha256:fa4272966ae339865694878764ae5f0fc4a918dda0dbc01be8edc60f42d0c420",
+        "SKILL.md": "sha256:4394f900bbb5f5b46bbac1f83ad36bac3ed8042d8ddfc60cefc18985bd629c1b",
+        "references/best-practices-ci.md": "sha256:9f45158554b37c3eb178c2488fcd7ad30db391a583000b9749f52d12792a5d02",
+        "references/best-practices-migration.md": "sha256:90c756a094770fd6ca3e655f39e7e0c921dab342a0900798616f4828eb5ff088",
+        "references/best-practices-performance.md": "sha256:e0f72e2db3cf5bba4b9d7d1092e1b6c0b85fddc2ba86a9a267cbd94684302dae",
+        "references/core-cli.md": "sha256:1b0b33b75d982353cc98a9c8a65bb08cf3ae1cee31056f2334e18a77a87a97c2",
+        "references/core-config.md": "sha256:2daa3cc69e0ab01c750e85c523bd202a3ba381d4a91abd6108d0e5d7b44fc63d",
+        "references/core-store.md": "sha256:43b723bd5dbde0e30709984731d1e84001774371d491838e31e41c396e02c937",
+        "references/core-workspaces.md": "sha256:a661a702496ab31bf7ca2d358f2a3a8643d9eac9a93780235b03a22930b4edc0",
+        "references/features-aliases.md": "sha256:7cc33f2d10c21db76f6487238811f4c53b25c2f07073b09f78c0698f77feb588",
+        "references/features-catalogs.md": "sha256:d6204a2b1896055d7701869a89c52c27125aa1a39bd30897a7862272c31a9a1c",
+        "references/features-config-dependencies.md": "sha256:291dfd96f482b9cc61acebd495451a04970abe63fd7d1e15d13d8e761a0abe0a",
+        "references/features-global-virtual-store.md": "sha256:4f812a9609d2d6e5e73b6fad3ca938ec155db9d1854ee0869b21b3549ac8fed1",
+        "references/features-hooks.md": "sha256:58ca367778061960c04a61b6e711b60106f043d8d74ceb7b4d1b21e89544fc26",
+        "references/features-multi-ecosystem.md": "sha256:450a6611d21d4537015ae0e5bcbac23f896462d32c860177dbf1bf014b9ce9fc",
+        "references/features-overrides.md": "sha256:90f5118057fc16b83a4291b886cbb969a2a94c04d13260a98417ab7cf07fb225",
+        "references/features-patches.md": "sha256:6d9ecbbe89b035c807e9460243ce71cd3f4dfb67dca803f927cd5251dbb63496",
+        "references/features-peer-deps.md": "sha256:22c754db4caa6e7f37f1936bcd7df10ef7b3744567424ae94102d416773e82e3",
+        "references/features-supply-chain-security.md": "sha256:60b330f2f9f4169bc0f538fedbec8fa171c812d2808fcb4a745747c6159335c0",
+        "references/features-task-orchestration.md": "sha256:19b9073fd1a099c447608b0517b42fe13655a3e41c01da7290e357b6abfbd8a2",
+        "references/features-versioning.md": "sha256:fde4ca26942ed7203456c881e7c7332cd2bc71112747227cea87659997be08cb"
+      }
     },
     "running-coaching": {
       "source": "github.com/sodium-elon/alpharunner/skills/running-coaching",
@@ -169,6 +234,11 @@
       }
     }
   },
+  "audit_accepted": {
+    "pnpm": [
+      "e50112609fdf440ee76d98a6b32c5e0480be39df70a3b3f7ef15524582d27723"
+    ]
+  },
   "source_baselines": [
     {
       "repo_url": "https://github.com/runkids/skillshare.git",
@@ -201,6 +271,91 @@
       "repo_url": "https://github.com/sodium-elon/experiments.git",
       "skills": [
         "skills/experiments-maintenance"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/obra/superpowers.git",
+      "skills": [
+        "skills/brainstorming",
+        "skills/diagnosing-superpowers",
+        "skills/dispatching-parallel-agents",
+        "skills/executing-plans",
+        "skills/finishing-a-development-branch",
+        "skills/receiving-code-review",
+        "skills/requesting-code-review",
+        "skills/subagent-driven-development",
+        "skills/systematic-debugging",
+        "skills/test-driven-development",
+        "skills/using-git-worktrees",
+        "skills/using-superpowers",
+        "skills/verification-before-completion",
+        "skills/writing-plans",
+        "skills/writing-skills"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/mattpocock/skills.git",
+      "skills": [
+        "skills/engineering/ask-matt",
+        "skills/engineering/code-review",
+        "skills/engineering/codebase-design",
+        "skills/engineering/diagnosing-bugs",
+        "skills/engineering/domain-modeling",
+        "skills/engineering/grill-with-docs",
+        "skills/engineering/implement",
+        "skills/engineering/implement-spec",
+        "skills/engineering/improve-codebase-architecture",
+        "skills/engineering/pr",
+        "skills/engineering/prototype",
+        "skills/engineering/research",
+        "skills/engineering/retro",
+        "skills/engineering/setup-matt-pocock-skills",
+        "skills/engineering/tdd",
+        "skills/engineering/to-spec",
+        "skills/engineering/to-tickets",
+        "skills/engineering/triage",
+        "skills/engineering/wayfinder",
+        "skills/engineering/wizard",
+        "skills/in-progress/chief-of-staff",
+        "skills/in-progress/claude-handoff",
+        "skills/in-progress/loop-me",
+        "skills/in-progress/perfect-docs",
+        "skills/in-progress/setup-ts-deep-modules",
+        "skills/in-progress/software-factory",
+        "skills/in-progress/writing-beats",
+        "skills/in-progress/writing-fragments",
+        "skills/in-progress/writing-shape",
+        "skills/misc/git-guardrails-claude-code",
+        "skills/misc/migrate-to-shoehorn",
+        "skills/misc/scaffold-exercises",
+        "skills/misc/setup-pre-commit",
+        "skills/productivity/grill-me",
+        "skills/productivity/grilling",
+        "skills/productivity/handoff",
+        "skills/productivity/teach",
+        "skills/productivity/to-questionnaire",
+        "skills/productivity/wait-what",
+        "skills/productivity/writing-for-agents"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/antfu/skills.git",
+      "skills": [
+        "skills/antfu",
+        "skills/antfu-create-pr",
+        "skills/antfu-issue-triage",
+        "skills/antfu-query",
+        "skills/antfu-simplify",
+        "skills/antfu-upgrade-deps",
+        "skills/nitro",
+        "skills/nuxt",
+        "skills/pinia",
+        "skills/pnpm",
+        "skills/unocss",
+        "skills/vite",
+        "skills/vitepress",
+        "skills/vitest",
+        "skills/vue"
       ]
     }
   ]
