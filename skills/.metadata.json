@@ -1,6 +1,56 @@
 {
   "version": 1,
   "entries": {
+    "alpharunner-garmin-run-import": {
+      "source": "github.com/sodium-elon/alpharunner/skills/alpharunner-garmin-run-import",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T15:23:07.252525088Z",
+      "repo_url": "https://github.com/sodium-elon/alpharunner.git",
+      "subdir": "skills/alpharunner-garmin-run-import",
+      "version": "6e6867b",
+      "tree_hash": "4edce3443eb9b66e49cec7975640d2b1d8aba743",
+      "commit": "6e6867b9875a59bfa264ef91435737e26db20221",
+      "file_hashes": {
+        "SKILL.md": "sha256:79b81cc18ba57681f059bf85aacec2ad844d2e1c2831c5b88c53ce3a4a2ced44",
+        "references/cli-and-db-query-pitfalls.md": "sha256:ea6d9629ba47fdab4bae9925bd11cac76c750e0491f11d12a0feaf47cc683cfa",
+        "references/db-schema-column-pitfalls.md": "sha256:ffc15317da17a4a0977ccfb0f8c6b63071982a3d251acbc8f3231ed92799f650",
+        "references/garmin-auth-recovery-recipe.md": "sha256:de7cc7913913f810ac7d8195620546f726bf7b6b4329a5ccacc04b14f9536303",
+        "references/historic-bulk-import-pagination.md": "sha256:b870f2dec6a631d1592231da7831fa22e12d4462aba3c48fe52317c9b32a72c4",
+        "references/import-evidence.md": "sha256:2e23beeaa58370f3f4a5f8f06db5e0aff65e8c0ab219ab0b4c3a9717a66c9a8d",
+        "references/telemetry-validation.md": "sha256:deb4ecd590e26a47933d54e65d91428d538dd5f7adfebc7bbcb3dedfb832646e",
+        "references/test-environment-verification.md": "sha256:bdc9835576bfcfed4ce10eeb283f0a51d6eecd65bd4b48388a037693fa81f817",
+        "scripts/stage-garmin-activity-http.mjs": "sha256:02dcc2cd9d83d8686a542ceaa161c0f01b60d6d0541c76c483cdbfa8d1e4e895",
+        "scripts/stage-garmin-activity-paginated.mjs": "sha256:2660e5faa1a6e9f656468a7d70bb994631f6232af898b18d161b66ed80604bac"
+      }
+    },
+    "running-coaching": {
+      "source": "github.com/sodium-elon/alpharunner/skills/running-coaching",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T15:23:07.153784615Z",
+      "repo_url": "https://github.com/sodium-elon/alpharunner.git",
+      "subdir": "skills/running-coaching",
+      "version": "6e6867b",
+      "tree_hash": "810a0622d14ab97b550dae3f9f0c348a039ffa64",
+      "commit": "6e6867b9875a59bfa264ef91435737e26db20221",
+      "file_hashes": {
+        "SKILL.md": "sha256:3572c525cac7205fcc6499b10bf06b48147642a5b31fa25f25976bc919f9c537",
+        "references/best-run-ranking.md": "sha256:b2d58aae3c2f32adfe44fb6720241dd84bd4a08923c2740abd75c7fd75c874e8",
+        "references/coaching-evidence.md": "sha256:6d92d321dee4e19e122d51b246aa50589ed6709fa6305a17cec7131b81df404b",
+        "references/coaching-repair-drafts.md": "sha256:c12ea75dd4e1236940eb11a08872c7d70d3de84f2ab847ef3028c9d379262d17",
+        "references/dynafish-xiaonian.md": "sha256:d3237e8535c08c7360b992e9a15c0ac20844a63148cfe7b59a4a820a5106f2d5",
+        "references/garmin-lactate-threshold-trend.md": "sha256:044bf7d3e1cc17ef2e538860297cb597d5f3424dd84ce9ca3abd1d0a42688730",
+        "references/garmin-single-run-analysis.md": "sha256:1933e82f322cdb68fd5bceea5386450e276b501d64480514417f571a44270205",
+        "references/jev-choice-shoe-guide.md": "sha256:2f34b6146c12047383d8fdf52b7395bd1e32dcc714a3ef27eaf260b35358bfc5",
+        "references/john-garmin-stryd-comparison.md": "sha256:aa80536ec6431bee51fed4205540e5159ad7f615167189e91be646b52eec66fd",
+        "references/john-shoe-rotation.md": "sha256:3dbe8816c68bc2556050259bee3f26bcb0c5f6483e10bbad79a5212b847e7c74",
+        "references/qiaodan-leili-2.md": "sha256:6f41b57f9eac00098a4d2cfc97e6e5e19a6a5b217edb2035341c06fefeb7a0d3",
+        "references/shoe-rotation-evidence.md": "sha256:847f4415d657b85bd2f0871cfb4580157809163b860d74f6bb05c1a5aa7a6624",
+        "references/sprint-session-recognition.md": "sha256:cb664bb081d86f47f2df7a16229874af4b999c76728c805bdf184c07fa210853",
+        "references/stryd-power-coaching.md": "sha256:cda6cbf5c6089ebd5a4c9ef5df3ddd1e0bbf00e1ebb877435ebee0235fd518cd",
+        "references/tempo-shoe-comparison.md": "sha256:2500b9eca0ef40066ac0ae24d679e5b217d493e37f1110a8863f78551d621ce8",
+        "references/treadmill-summary-lap-interpretation.md": "sha256:c077e8140b682d7e8cd41c867d5b5e6beec0eb88567598e72a390da60a355214"
+      }
+    },
     "skillshare": {
       "source": "github.com/runkids/skillshare/skills/skillshare",
       "type": "github-subdir",
@@ -31,6 +81,21 @@
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }
+    },
+    "sportscoach-decisions": {
+      "source": "github.com/sodium-elon/alpharunner/skills/sportscoach-decisions",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T15:23:07.210818673Z",
+      "repo_url": "https://github.com/sodium-elon/alpharunner.git",
+      "subdir": "skills/sportscoach-decisions",
+      "version": "6e6867b",
+      "tree_hash": "bc6a2d1a1c59f8fdb6915729a72ce4d4ea9a0f97",
+      "commit": "6e6867b9875a59bfa264ef91435737e26db20221",
+      "file_hashes": {
+        "SKILL.md": "sha256:63d67bb8ce706205b810c8958463681f3f8ab67cbd477c1679e32612b9838b52",
+        "references/bounded-supplemental-evidence.md": "sha256:821ad9ed4fcbd34a2e828a8785005a1b161028d1b1b5a5e6ba3b466ee4c08d00",
+        "references/request-continuity-and-voice-evidence.md": "sha256:b2d8030b20fa21b34e52578bf4a2faa97eb4212f590431910112a1fc1d5dd5a0"
+      }
     }
   },
   "source_baselines": [
@@ -38,6 +103,14 @@
       "repo_url": "https://github.com/runkids/skillshare.git",
       "skills": [
         "skills/skillshare"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/sodium-elon/alpharunner.git",
+      "skills": [
+        "skills/alpharunner-garmin-run-import",
+        "skills/running-coaching",
+        "skills/sportscoach-decisions"
       ]
     }
   ]
