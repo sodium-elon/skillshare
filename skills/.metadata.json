@@ -1,6 +1,11 @@
 {
   "version": 1,
   "entries": {
+    "_Egonex-AI-Understand-Anything": {
+      "source": "https://github.com/Egonex-AI/Understand-Anything.git",
+      "tracked": true,
+      "branch": "main"
+    },
     "_anthropics-skills": {
       "source": "https://github.com/anthropics/skills.git",
       "tracked": true,
@@ -240,6 +245,17 @@
     }
   },
   "audit_accepted": {
+    "_Egonex-AI-Understand-Anything": [
+      "025d9d414395345ef06c74f5b89f132b94429c1d20f8f5a955e678e9a6433f77",
+      "1336f957ecff466f6e4e04c81fcd92f48abc2489be95e8179cf5976eaa111714",
+      "155bf9e1964a19f3cca29bc0334a1b0343150d603f1d80d76ec2a05e4ba0c9a9",
+      "4def8f210efed6d72abd7213bd34df649d362378b2e1da627f4fc3eba4386531",
+      "6c47e0ac7fac62f341644290b9cc4116a4fe6b9c088df722978e3d5636a71194",
+      "a6569feeb0968096ced9a99602f4a027ac5103a9530beb576d5c690331b3a4cf",
+      "ad9cde3900d73850e33a982f7c06727f935eec5eff5e0d3656272e4ddfce7518",
+      "eef173139fd6b68024bbd159234e63e4ccabae72387f1480cbc04cfe07f3ae3a",
+      "fd3aa5046689b0b3c8054c4a1f10e1646d5dfeaeb0606c515362574e67aede06"
+    ],
     "pnpm": [
       "e50112609fdf440ee76d98a6b32c5e0480be39df70a3b3f7ef15524582d27723"
     ]
