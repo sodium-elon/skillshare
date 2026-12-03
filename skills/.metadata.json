@@ -23,6 +23,21 @@
         "scripts/stage-garmin-activity-paginated.mjs": "sha256:2660e5faa1a6e9f656468a7d70bb994631f6232af898b18d161b66ed80604bac"
       }
     },
+    "music-domain": {
+      "source": "/home/john/.hermes/profiles/music/skills/music-domain",
+      "type": "local",
+      "installed_at": "2026-12-03T17:10:27.356511879Z",
+      "file_hashes": {
+        "SKILL.md": "sha256:68fe10dd36be60473d07d6df20faccc81098d4ccb750f256706b885ad99216e5",
+        "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
+        "references/artist-vocabulary.txt": "sha256:74cbd1feefb9418764f5bf8552c02d618ba35165f77361ca9f0cb06597719e6a",
+        "references/catalog-verification.md": "sha256:d5f5d0e7c528c31aeba75e15c1cd151a17893d6561a01d579da34a438363d87a",
+        "references/playback-contract.md": "sha256:3f6d91b1b7368782e0a5e96c5590e6a555dcad1084b461f7714235f3df8a6bda",
+        "scripts/recent_selection.py": "sha256:2633a5aca003bc0197a4b94e05db0d3e05b11c3fbd6bd30ab1a1b25f876a3834",
+        "scripts/resolve_music.py": "sha256:ecd4cb3734715d4470ac7e5cb4066ee36a31cfddda386c461e7b4afb635d7d1b"
+      },
+      "layout": "directory"
+    },
     "running-coaching": {
       "source": "github.com/sodium-elon/alpharunner/skills/running-coaching",
       "type": "github-subdir",
@@ -49,6 +64,20 @@
         "references/stryd-power-coaching.md": "sha256:cda6cbf5c6089ebd5a4c9ef5df3ddd1e0bbf00e1ebb877435ebee0235fd518cd",
         "references/tempo-shoe-comparison.md": "sha256:2500b9eca0ef40066ac0ae24d679e5b217d493e37f1110a8863f78551d621ce8",
         "references/treadmill-summary-lap-interpretation.md": "sha256:c077e8140b682d7e8cd41c867d5b5e6beec0eb88567598e72a390da60a355214"
+      }
+    },
+    "saveatrip-maintenance": {
+      "source": "github.com/johnroma/saveatrip/skills/saveatrip-maintenance",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T17:07:44.150046155Z",
+      "repo_url": "https://github.com/johnroma/saveatrip.git",
+      "subdir": "skills/saveatrip-maintenance",
+      "version": "fb64d81",
+      "tree_hash": "96e0f9f41b6a31ba236c5ab6bde6f058f142ce09",
+      "commit": "fb64d8185326fe083f80c87673e59c854c9c5d05",
+      "file_hashes": {
+        "SKILL.md": "sha256:62ced98a4b9ab00e02cac7a4480fdb43efa3ca1907de9bca521778f3cad9a9da",
+        "references/product-and-architecture.md": "sha256:22d2b8deaad520bad5d605bf0cee86cb7e4e20deff7766fb24ae6dfd55a9c4ec"
       }
     },
     "skillshare": {
@@ -111,6 +140,12 @@
         "skills/alpharunner-garmin-run-import",
         "skills/running-coaching",
         "skills/sportscoach-decisions"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/johnroma/saveatrip.git",
+      "skills": [
+        "skills/saveatrip-maintenance"
       ]
     }
   ]
