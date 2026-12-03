@@ -68,7 +68,7 @@
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
-      "installed_at": "2026-12-03T17:10:27.356511879Z",
+      "installed_at": "2026-12-03T18:54:01.379542869Z",
       "file_hashes": {
         "SKILL.md": "sha256:68fe10dd36be60473d07d6df20faccc81098d4ccb750f256706b885ad99216e5",
         "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
