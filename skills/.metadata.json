@@ -23,6 +23,48 @@
         "scripts/stage-garmin-activity-paginated.mjs": "sha256:2660e5faa1a6e9f656468a7d70bb994631f6232af898b18d161b66ed80604bac"
       }
     },
+    "alpharunner-maintenance": {
+      "source": "github.com/sodium-elon/alpharunner/skills/alpharunner-maintenance",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T17:23:49.008629842Z",
+      "repo_url": "https://github.com/sodium-elon/alpharunner.git",
+      "subdir": "skills/alpharunner-maintenance",
+      "version": "b729cc4",
+      "tree_hash": "83ab8bb1e96f65f908f1d1c40a6b608ed1ac1e1e",
+      "commit": "b729cc44580e882fff8ea8b52744492474e524f9",
+      "file_hashes": {
+        "SKILL.md": "sha256:a8c74785f67dfa522898ed011f7d936d9a21e066e9d7b03e3a9e24fa11b49c00",
+        "references/dependency-maintenance.md": "sha256:e8aad92f9d91d3b754bd076a24b26640aab1545029b4e315b8f44b82560f05be"
+      }
+    },
+    "experiments-maintenance": {
+      "source": "github.com/sodium-elon/experiments/skills/experiments-maintenance",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T17:29:55.436804676Z",
+      "repo_url": "https://github.com/sodium-elon/experiments.git",
+      "subdir": "skills/experiments-maintenance",
+      "version": "bc2ef69",
+      "tree_hash": "588d073bf928b26087926d865ec7028554af64e9",
+      "commit": "bc2ef69a04bc431ba3fe272dccdc0f8d28ca4f56",
+      "file_hashes": {
+        "SKILL.md": "sha256:59fcd6af539fb437514433324655bb95d05586755a74a2fc4f425c8e4bb296ec",
+        "references/dependency-maintenance.md": "sha256:8d76020a78b5e007ffc7c6f5dc6356d45862419c81b2f671f90073d68b356e39"
+      }
+    },
+    "iptvchannels-maintenance": {
+      "source": "github.com/johnroma/iptvchannels/skills/iptvchannels-maintenance",
+      "type": "github-subdir",
+      "installed_at": "2026-12-03T17:24:18.024009306Z",
+      "repo_url": "https://github.com/johnroma/iptvchannels.git",
+      "subdir": "skills/iptvchannels-maintenance",
+      "version": "507a3b9",
+      "tree_hash": "be7cf141b242e564f93920f0126715c72cf81276",
+      "commit": "507a3b97676df93ef446fe729e60d973441fd124",
+      "file_hashes": {
+        "SKILL.md": "sha256:88bb24ec79f736ea0f3eb823751c87a22f96a171a1ee360b860e2248ce585235",
+        "references/dependency-maintenance.md": "sha256:4a1fbbe2e7ce40071cce7f6406bc55e82b9bc8947b301166641ebfc07e82afa9"
+      }
+    },
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
@@ -138,6 +180,7 @@
       "repo_url": "https://github.com/sodium-elon/alpharunner.git",
       "skills": [
         "skills/alpharunner-garmin-run-import",
+        "skills/alpharunner-maintenance",
         "skills/running-coaching",
         "skills/sportscoach-decisions"
       ]
@@ -146,6 +189,18 @@
       "repo_url": "https://github.com/johnroma/saveatrip.git",
       "skills": [
         "skills/saveatrip-maintenance"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/johnroma/iptvchannels.git",
+      "skills": [
+        "skills/iptvchannels-maintenance"
+      ]
+    },
+    {
+      "repo_url": "https://github.com/sodium-elon/experiments.git",
+      "skills": [
+        "skills/experiments-maintenance"
       ]
     }
   ]
