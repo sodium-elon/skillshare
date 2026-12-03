@@ -1,6 +1,11 @@
 {
   "version": 1,
   "entries": {
+    "_anthropics-skills": {
+      "source": "https://github.com/anthropics/skills.git",
+      "tracked": true,
+      "branch": "main"
+    },
     "_mattpocock-skills": {
       "source": "https://github.com/mattpocock/skills.git",
       "tracked": true,
