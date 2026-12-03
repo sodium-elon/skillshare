@@ -1,6 +1,9 @@
 ---
 name: hermes-profile-capability-repair
 description: Diagnose and repair specialized Hermes profiles when an agent has the right tools/skills somewhere but fails to use them autonomously; patch profile instructions, profile-local skills, underlying automation, and verify the target profile behavior.
+metadata:
+  targets:
+    - hermes
 ---
 
 # Hermes Profile Capability Repair

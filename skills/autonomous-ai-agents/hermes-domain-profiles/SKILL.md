@@ -5,6 +5,8 @@ version: 1.2.0
 author: Hermes Agent
 license: MIT
 metadata:
+  targets:
+    - hermes
   hermes:
     tags: [hermes, profiles, gateway, discord, telegram, personas, domain-agents]
     related_skills: [hermes-agent, health-data-coaching]
