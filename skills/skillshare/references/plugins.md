@@ -199,7 +199,10 @@ OMP and OpenCode, never falling back to global scope. An update reports failed t
   native ACLs, and interrupted removal can be retried. Do not run native plugin
   mutations concurrently; their writer does not share the adapter lock.
   Updates never run OMP's native upgrade: they remove the scope's registration with the
-  same adapter and install the reviewed commit under a fresh cache identity. An update whose
+  same adapter and install the reviewed commit under a fresh cache identity. The commit is
+  downloaded and checked before the removal, so an unreadable source leaves the old install
+  and fails the update; an install that fails after the removal stays `pending: install` until
+  the next `update` finishes it. An update whose
   removal cannot be verified is blocked (`update --all` reports a failed outcome and continues other targets); imported code is not
   upgraded without a reviewed source. Native `.omp-plugin/marketplace.json` catalogs take precedence; Claude catalogs
   are a fallback only when no OMP catalog exists, not when an entry is missing or invalid.
@@ -341,6 +344,7 @@ When a shared source-managed target changes source, `plugin sync NAME` (or
 `plugin update NAME`) reviews cleanup and replacement together. For OMP, a runtime
 link is treated as about to be freed only when the same plan verifies its old
 installation owns that exact link. Cleanup runs before the replacement installs;
-shared cache and plugin settings are retained. Foreign links, real directories,
+for OMP, the new source is downloaded and checked first, so when it can't be read
+the old installation stays as it was. Shared cache and plugin settings are retained. Foreign links, real directories,
 and competing owners still block replacement. If cleanup or installation fails,
 run sync again to retry the remaining local work.
