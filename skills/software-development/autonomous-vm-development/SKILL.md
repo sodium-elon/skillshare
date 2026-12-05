@@ -12,6 +12,10 @@ metadata:
 
 # Autonomous VM Development
 
+## Approval and receipt closeout
+
+John's “cut the noise / what approval?” means: name the concrete action, scope and restart/playback/deployment impact; skip hashes and audit recaps. Inspect the diff before recommending source adoption versus restoration. “You got it” authorizes that stated scope through tested publication, installation/equivalence and receipt refresh; no repeated approval request. Close only the proven incident, then report the PR link, result and exclusions briefly. Prompt edits or unit tests alone do not prove the actual monitoring consumer is fixed. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
+
 ## Overview
 
 [Drift/seam TDD/closeout](references/stateful-detector-root-cause-audits.md). [Repair, not alert muting](references/approval-aware-fleet-repair.md).
@@ -19,6 +23,8 @@ metadata:
 Read-only: no writes. Approved repair: no reapproval; honor gates. Outages first. [Review](references/hash-bound-independent-review.md), [closeout](references/dependency-maintenance-closeout-contracts.md), [source-policy/releases](references/source-policy-release-reconciliation.md).
 
 John's PR-free dependency exception includes necessary authorized migrations and instruction repairs, not unrelated changes, protection bypasses or deployment. Drift stays read-only. See [fleet policy](references/workspace-dependency-maintenance.md) and [review/bot evidence](references/dependency-maintenance-review-and-bot-evidence.md).
+
+For John's explicitly authorized patch/minor Dependabot batches, the applicable app PATCH bump may follow the merged batch; finish it before closeout, and tell reviewers this exception rather than inventing an older same-PR-version blocker. Never auto-merge majors or your own PR commits. Validate against current main, bind independent review to exact changed-file hashes, and verify landed squash-tree parity. Generated bot workflows are not application CI; accepted rebase requests are not green CI. No-activation audits must distinguish continuous services from independently triggered periodic oneshots without hiding observed deltas. See [exact bot merges and runtime guards](references/dependency-maintenance-merge-tree-and-runtime-guards.md).
 
 Current environment details can change; see `references/palladium-architecture.md` for the architecture snapshot captured from John.
 
@@ -74,34 +80,13 @@ Fail-stop publication: chain hash guards, checks, commit and push with `&&`;
 a newline after a failed Python heredoc does not stop Git. Hash mismatch blocks
 publication. Verify remote SHA. See [packed-runtime gates](references/packed-runtime-release-gates.md).
 
-Freeze the final patch before independent review. Give reviewers the exact diff
-or tell them to inspect BOTH staged and unstaged changes plus new files. Request
-a SHA256 manifest for every reviewed file, including relevant tests/config/docs.
-When an asynchronous result arrives, compare that manifest with current bytes:
-late reports describe their snapshots, not necessarily the current workspace.
-Reproduce remaining findings against current source; already-fixed findings need
-regression confirmation, not another production rewrite. Accept approval only
-when the verdict is parseable, blocking lists are empty and reviewed hashes match.
-A changed reviewed file requires fresh review of the changed scope.
-
-Freeze source bytes for the entire broad test run, not just independent review.
-Editing Python modules while pytest is running can mix imported code with newer
-on-disk source and produce misleading `inspect.getsource`/AST failures. A mixed-version
-run is diagnostic only; rerun affected tests against one frozen snapshot. New
-session-store methods also require explicit boolean contracts in test doubles;
-truthy unstubbed mocks must not masquerade as an expired session. Exercise stateless
-early-return handlers as well as real persisted stores before declaring no regressions.
-See `references/persisted-inactivity-recovery.md` for the baseline-delta and fixture
-repair procedure.
-
-Run necessary final verification/build while review proceeds; do not invent
-redundant work or dispatch duplicate reviewers merely to wait. Report a pending
-review as a checkpoint, never as completed verification. After source/docs change,
-rebuild artifacts you intend to deliver and byte-compare packaged contents with
-final source. Keep tested, reviewed, committed, pushed and deployed separate;
-review approval alone does not authorize commit/push/deploy or staging unrelated
-changes in a dirty shared tree. See `references/current-source-review-triage.md`
-for the snapshot-bound approval and delayed-handoff checklist.
+Freeze source and the complete changed/new-file set throughout broad gates and
+independent review. Require parseable approval, no blocking findings and exact
+reviewed SHA256 parity; refresh review after changes. Keep tested, reviewed,
+committed, pushed and deployed distinct. Do useful final verification while
+review proceeds, not duplicate reviews or incidental work merely to wait.
+See [frozen-source review and gate handoff](references/frozen-source-review-handoff.md)
+for full staged/unstaged review, mixed-source test, fixture and artifact rules.
 
 For repeated automated "unverified" notices, run one fresh direct, unpiped
 canonical test command and report its actual exit status. Record the deterministic
