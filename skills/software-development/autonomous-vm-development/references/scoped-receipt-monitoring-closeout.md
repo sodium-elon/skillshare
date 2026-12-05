@@ -6,6 +6,14 @@ Use when an audit reports source/installed/receipt drift, an operator asks what 
 
 John's explicit correction: **cut the noise; state the approval required.** Inspect the actual diff, recommend one direction, and say precisely what will change and whether restart, playback or deployment is involved. Example: “Approval to publish this documentation correction to source, verify the installed copy, and refresh its receipt. No playback or restart.” A clear affirmative approves that scope, including the stated publication and installation; it does not authorize unrelated fleet repairs. Final delivery should be a few lines: source PR, verification result, alert disposition, and exclusions.
 
+## Unresolved issues and actionable approvals
+
+For each unresolved issue presented, name its practical impact and concrete remedy. If permission is missing, end with an explicit request: “Approval needed: <project> — <specific change>; impact: <service/profile, deployment/restart/playback, or none>. Approve?” Do not substitute “needs reconciliation” or a bare list of findings for the actual decision. If the repair already has current scoped approval, label it authorized and state the remaining execution step or real blocker instead of asking for that approval again.
+
+When John asks what remains, enumerate every known unresolved issue, including unchanged/not-due cases, and distinguish confirmed drift, provenance uncertainty and service outages. A resolved Music documentation incident does not mean other fleet issues are fixed. Notification cadence controls autonomous reminders, not the completeness of an explicit status answer. If a length/bullet cap would omit an issue or its approval request, shorten evidence boilerplate or group related actions; do not silently truncate the list. Keep detailed evidence in report files.
+
+Never mark an incident resolved, drop it from state, reset its clock or suppress a genuine finding merely to shorten a message. Fewer words is a presentation change, not incident resolution or fleet-repair authorization. The read-only monitor presents decisions; only a separately authorized repair session executes them.
+
 ## Source-first documentation adoption
 
 1. Inspect authoritative remote main, clean/dirty primary status, current installed diff, complete receipt scope, and project instructions. Decide whether installed content is legitimate work to publish or an unwanted change to restore. Never overwrite a beneficial installed correction merely to satisfy an old hash.

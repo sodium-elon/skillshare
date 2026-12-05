@@ -16,6 +16,10 @@ metadata:
 
 John's “cut the noise / what approval?” means: name the concrete action, scope and restart/playback/deployment impact; skip hashes and audit recaps. Inspect the diff before recommending source adoption versus restoration. “You got it” authorizes that stated scope through tested publication, installation/equivalence and receipt refresh; no repeated approval request. Close only the proven incident, then report the PR link, result and exclusions briefly. Prompt edits or unit tests alone do not prove the actual monitoring consumer is fixed. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
 
+## Unresolved issues and approvals
+
+Brevity must never hide unresolved issues. For every unresolved issue presented, state the concrete remedy and exact approval required, including affected project/service/profile and restart, playback or deployment impact. End with a direct approval request when permission is missing; a list of problems is not an approval request. Already-approved work must be labeled authorized, with the remaining action or blocker; do not request the same approval again. When asked for status, list every known unresolved issue regardless of notification cadence. Never confuse “not due for another notification” with “resolved.” Keep alerts concise by removing audit boilerplate, not by omitting outstanding issues. [Reporting contract](references/scoped-receipt-monitoring-closeout.md#unresolved-issues-and-actionable-approvals).
+
 ## Overview
 
 [Drift/seam TDD/closeout](references/stateful-detector-root-cause-audits.md). [Repair, not alert muting](references/approval-aware-fleet-repair.md).
@@ -34,7 +38,7 @@ For John's durable coding-expert setup — `coder` as orchestrator, specialist c
 
 Use for verified VM engineering: Git worktrees, Next.js/TanStack apps, MCP, implementation, review and real gates—not pure research. Use GitHub skills for GitHub-only work and `hermes-agent` for Hermes internals.
 
-Maintenance: preflight protections before expensive preparation; keep baselines outside test discovery; verify symlink modes and guidance bytes; preserve distinct reviewer artifacts; resume failed closeout without replaying pushes. See [harness integrity](references/dependency-maintenance-harness-integrity.md).
+Maintenance: preflight protections before expensive preparation; keep baselines outside test discovery; verify symlink modes and guidance bytes; preserve distinct immutable reviewer artifacts; resume failed closeout without replaying successful pushes. Verify `pnpm_config_store_dir`, script suppression and `verifyDepsBeforeRun=error` for nested commands. See [harness integrity](references/dependency-maintenance-harness-integrity.md).
 
 ## Operating Contract
 
