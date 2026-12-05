@@ -38,6 +38,32 @@ If a label-derived fallback is necessary, select the longest exact known project
 
 For a harness-only mount/path failure, preserve the failed attempt log, fix and regression-test the path mapping, then rerun the **same install argv** with a new immutable attempt label. Continue through frozen installation, strict peers and the full project gates. Do not alter source, package-manager policy or release-age exemptions to compensate for a sandbox error.
 
+## Keep pnpm store and execution policy consistent across subprocesses
+
+A private-store install is not enough: subsequent `pnpm exec`, package scripts, nested `pnpm` calls and Git hooks must resolve the **same store and policy**. Verify the declared manager's actual configuration inside the sandbox rather than assuming environment-variable compatibility between pnpm implementations.
+
+For pnpm 11's JavaScript implementation, the verified configuration prefix is `pnpm_config_`; `npm_config_store_dir` alone did not set its store. Use an allowlisted environment such as:
+
+```sh
+pnpm_config_store_dir="$PRIVATE_STORE"
+pnpm_config_minimum_release_age_strict=true
+pnpm_config_verify_deps_before_run=error
+pnpm_config_ignore_scripts=true
+```
+
+Apply strict-age settings only where they preserve the project's existing security policy. Explicit install flags remain authoritative; propagate the corresponding environment to nested commands as well. If a mixed-version harness retains `npm_config_store_dir` for another consumer, also supply `pnpm_config_store_dir` and verify the resolved value.
+
+Before executing tools:
+
+1. Run `pnpm --version` and `pnpm config get store-dir` inside the exact sandbox. Assert the latter equals the intended private store; inspect `node_modules/.modules.yaml` to confirm the installed tree points there.
+2. Keep `minimumReleaseAgeStrict` consistent with the resolution/install. A different effective config can make pnpm's dependency preflight request an automatic install even when the lockfile itself is current.
+3. Set `verifyDepsBeforeRun=error` for execution so a verification command cannot silently become an install. Keep lifecycle scripts suppressed during dependency verification; explicitly run only inspected required tooling.
+4. If `pnpm exec` fails before the requested binary starts, compare a direct `node_modules/.bin/<tool> --version` probe with pnpm's effective config. Preserve the failed log and retry the **same requested tool argv** after correcting the harness environment, under a new immutable attempt label.
+5. Leave common Git metadata/hooks and production paths read-only during gates. An automatic install must not be allowed to run root `prepare` and reinstall shared hooks. A blocked hook-write attempt is a harness finding, not evidence that the dependency or application is incompatible.
+6. After repairing the harness, complete the clean frozen private-store install and full project gates. Record initial failures separately from final passing results; never weaken source policy to accommodate a harness mismatch.
+
+This is a reusable configuration/verification recipe, not a permanent claim that pnpm or the host filesystem is broken. Recheck effective settings when the declared manager changes.
+
 ## Respect ncu configuration precedence
 
 A blanket `--target latest` CLI argument can override a repository's custom `.ncurc` `target` function. Preserve raw latest-release discovery as separate evidence, but run a policy-aware ncu pass without the overriding target flag for actual proposals. Record intentional rejects/targets and independently query their current registry releases and peer constraints; hiding a package from ncu is not proof that its hold remains valid. Never use the raw discovery output as permission to replace local links or bypass documented compiler compatibility.
@@ -45,6 +71,8 @@ A blanket `--target latest` CLI argument can override a repository's custom `.nc
 ## Keep independent review outputs immutable
 
 Give each asynchronous or foreground reviewer a unique output path. Never write a controller-generated wrapper or fallback verdict over another reviewer's artifact, even if its completion notification has not arrived. Read and preserve existing content first; keep raw verdicts, input/log digests and the controller's selected-review pointer separate.
+
+Pass the current authorization exceptions explicitly to reviewers. For John's authorized Dependabot patch/minor batches, the applicable app patch bump may follow the merged batch; absence of an in-PR app bump is not itself a blocker. If a reviewer applies an older rule, preserve the raw verdict and record the corrected authority interpretation separately. Real blockers such as missing exact-head application CI, major-version migrations or enforced reviews still stand. Never rewrite a review artifact to manufacture approval.
 
 A bounded foreground independent static review is appropriate when required review delivery has not produced a usable verdict; it is not an excuse for indefinite incidental probing or repeated duplicate reviewers. Verify CLI flags, submit the complete frozen diff and file-hash map, prohibit writes, and parse JSON deliberately around possible headers/session metadata. Require empty blocking/security/logic findings and exact hash-map coverage. A reviewer that copies supplied digests provides snapshot binding, not independent filesystem hashing or execution. The controller must recompute current hashes, retain real gate evidence and resolve any material later finding against the actual source snapshot.
 
