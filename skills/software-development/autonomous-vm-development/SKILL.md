@@ -14,11 +14,11 @@ metadata:
 
 ## Approval and receipt closeout
 
-John's “cut the noise / what approval?” means: name the concrete action, scope and restart/playback/deployment impact; skip hashes and audit recaps. Inspect the diff before recommending source adoption versus restoration. “You got it” authorizes that stated scope through tested publication, installation/equivalence and receipt refresh; no repeated approval request. Close only the proven incident, then report the PR link, result and exclusions briefly. Prompt edits or unit tests alone do not prove the actual monitoring consumer is fixed. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
+State scope/activation impact without repeated approval or audit noise. Preserve dirty guidance bytes/staging; reconcile against reviewed Git bytes. Scoped authorization is not independent approval; missing CI is not green. Preflight restart-triggered sends. Bind receipts to controlled activation, hashes, new invocation, startup journal, PID-owned socket and native health—not PID/cwd/disk alone. [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
 
 ## Unresolved issues and approvals
 
-Brevity must never hide unresolved issues. For every unresolved issue presented, state the concrete remedy and exact approval required, including affected project/service/profile and restart, playback or deployment impact. End with a direct approval request when permission is missing; a list of problems is not an approval request. Already-approved work must be labeled authorized, with the remaining action or blocker; do not request the same approval again. When asked for status, list every known unresolved issue regardless of notification cadence. Never confuse “not due for another notification” with “resolved.” Keep alerts concise by removing audit boilerplate, not by omitting outstanding issues. [Reporting contract](references/scoped-receipt-monitoring-closeout.md#unresolved-issues-and-actionable-approvals).
+Brevity must never hide unresolved issues. For every unresolved issue presented, state the concrete remedy and exact approval required, including affected project/service/profile and restart, playback or deployment impact. End with a direct approval request when permission is missing; a list of problems is not an approval request. Already-approved work must be labeled authorized, with the remaining action or blocker; do not request the same approval again. When asked for status, list every known unresolved issue regardless of notification cadence. Never confuse “not due for another notification” with “resolved.” Keep alerts concise by removing audit boilerplate, not by omitting outstanding issues. Answer the operational question before changing reporting configuration: lead with what was fixed, what remains, and the precise missing approval. A complaint about noisy reports is not permission to hide open work, alter reminder cadence, or declare the fleet repaired. Count incidents separately from affected projects; distinguish recorded findings from freshly reverified failures. [Reporting contract](references/scoped-receipt-monitoring-closeout.md#unresolved-issues-and-actionable-approvals).
 
 ## Overview
 
@@ -49,6 +49,10 @@ Maintenance: preflight protections before expensive preparation; keep baselines 
 5. Report what actually ran and what it returned. No fabricated outputs. No “should work” theater.
 6. If blocked by credentials, missing services, unavailable ports, or host-only resources, state the blocker plainly and offer the narrowest next step.
 7. When John explicitly asks for a verified change to be committed and pushed to `main`, do not stop at a local commit. First audit every commit ahead of `origin/main` (a push may include older local work), rerun the final verification gate, commit the requested change, push `main`, then prove the remote branch SHA matches local HEAD and inspect any CI runs. Never infer permission to merge, deploy, or push unrelated history from a generic request.
+
+## Provenance-only repair
+
+Honor project-local/no-deploy scope; no repeated approval for approved work. Inspect recorded-commit modes/symlinks, archive original bytes, prove full scope, and preserve hashes/build identity. See [mode-aware proof and monitor interpretation](references/recorded-build-source-provenance.md).
 
 ## Release Closeout
 
@@ -92,25 +96,7 @@ review proceeds, not duplicate reviews or incidental work merely to wait.
 See [frozen-source review and gate handoff](references/frozen-source-review-handoff.md)
 for full staged/unstaged review, mixed-source test, fixture and artifact rules.
 
-For repeated automated "unverified" notices, run one fresh direct, unpiped
-canonical test command and report its actual exit status. Record the deterministic
-code gate separately from an external-service live probe: a chained network
-failure must not obscure which tests/typechecks passed. A bounded live retry can
-confirm a transient failure, but report both attempts and the latest real timing;
-never turn one fast run into a latency guarantee. Passing offline tests does not
-prove current external availability. A duplicate notice without code changes is
-not a new failure. If no canonical gate is detected and the verification notice
-requests an ad-hoc script, create one with `tempfile.mkstemp` under `/tmp` using
-the `hermes-verify-` prefix, exercise current changed behavior, propagate failed
-assertions/nonzero child exits, and remove the exact scratch path in `finally`.
-Label this ad-hoc verification rather than repository-suite green. Prefer one bounded create → execute → cleanup lifecycle for the scratch harness, with `tempfile.mkstemp`, argument-array subprocess execution and exact-path removal in `finally`; do not leave a newly written verifier as another unverified deliverable. Avoid nested shell quotes around multiline Python containing the same quote character. Syntax-checking helper artifacts and rereading saved live reports must be labelled separately from freshly exercising changed behavior. See `references/release-progress-and-wheel-isolation.md` for scratch-harness and concurrent-release closeout pitfalls. A script that
-only rereads an earlier passing report is not fresh parity evidence: recompute
-any comparisons being claimed. Keep previous passing evidence distinct from a
-new attempt pending approval; do not bypass an approval gate or imply it ran. Do not repeatedly modify passing code or assert a tracker root
-cause without evidence. An explicit new instruction to rerun tests requires a
-fresh execution within the authorized scope, even when the notice is duplicated;
-never copy the previous passing summary as if it were new tool evidence. This
-does not reopen implementation or release scope.
+For repeated verification notices, rerun the canonical gate directly and distinguish fresh execution, historical reports and external availability. Honor explicit rerun requests without reopening implementation scope; preserve approval boundaries. Follow [verification-notice evidence](references/verification-notice-evidence.md) for scratch harness creation, exact cleanup and truthful gate reporting.
 
 A zero exit status with green assertions is not a clean verification run if the
 runner also emits module startup errors or hangs at shutdown. For backend Vitest

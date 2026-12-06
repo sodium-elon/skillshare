@@ -43,6 +43,14 @@ A successful example removed obsolete logger filenames from guidance while retai
 6. Acknowledge only matching incident fingerprints from that confirmed proposal; merge clock fields into current state without replacing newer observations or resolution evidence. A silent run never advances emission clocks. Closing an incident by verified repair is not an excuse to invent its delivery history.
 7. Keep state, latest JSON/text, full version vectors, pending-source and preserved-work inventories aligned. If a pending envelope contains several incidents, retire only the repaired incident's entry with provenance; preserve remaining pending evidence and exact response association.
 
+## Status-first answers and evidence-bound review
+
+- Answer the user's operational question before changing configuration. Start with what was resolved and what is still open; then state the concrete approval needed. “Why so noisy?” calls for removing boilerplate, not muting findings or replacing a status answer with a notification-policy update.
+- Label evidence freshness: a current read of saved monitoring state proves what is recorded, not that every recorded failure was freshly reproduced. Summarize only the relevant failing checks instead of dumping full vectors. Count distinct incidents separately from affected projects and identify which approvals already persist.
+- Determine whether independent review is required or optional before dispatch. If required, keep the exact candidate and worktree available until the verdict arrives, validate its reviewed scope, and do not merge/install/retire first. Missing hosted checks do not waive an existing review requirement. Do not claim a pending or failed review passed.
+- Verify reviewer requests through current PR metadata, not CLI exit status alone. If the requested reviewer is absent, inspect the review-request API response. Never claim assignment without confirmation, escalate collaborator permissions without approval, or invent an optional reviewer request as a mandatory merge gate.
+- For a source-owned skill, compare the entrypoint and linked references together. A one-line entrypoint difference can conceal useful installed-only reference additions. Reconcile useful knowledge into source without discarding existing safeguards, then verify the complete installed scope and actual loader.
+
 ## Acceptance criteria and anti-patterns
 
 - Test unchanged observations, genuinely changed material, actual successful delivery, failed/unconfirmed delivery and the reminder boundary separately. Keep the pre-run cadence baseline immutable.
