@@ -14,7 +14,7 @@ metadata:
 
 ## Approval and receipt closeout
 
-State scope/activation impact without repeated approval or audit noise. Preserve dirty guidance bytes/staging; reconcile against reviewed Git bytes. Scoped authorization is not independent approval; missing CI is not green. Preflight restart-triggered sends. Bind receipts to controlled activation, hashes, new invocation, startup journal, PID-owned socket and native health—not PID/cwd/disk alone. [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
+Report verified fixes/blockers, not async-job chatter. Keep guidance/index; authorization≠review; no CI≠green. [Receipt gates](references/release-repair-verification.md). [Signals](references/deploy-signals.md). Proposal-only: no apply/tests; [gates](references/scoped-monitoring-closeout.md). [Fleet](references/read-only-dependency-fleet-audits.md). [Harness](references/dependency-maintenance-harness-integrity.md). [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
 
 ## Unresolved issues and approvals
 

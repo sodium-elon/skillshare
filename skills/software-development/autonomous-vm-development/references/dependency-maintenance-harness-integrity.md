@@ -68,6 +68,29 @@ This is a reusable configuration/verification recipe, not a permanent claim that
 
 A blanket `--target latest` CLI argument can override a repository's custom `.ncurc` `target` function. Preserve raw latest-release discovery as separate evidence, but run a policy-aware ncu pass without the overriding target flag for actual proposals. Record intentional rejects/targets and independently query their current registry releases and peer constraints; hiding a package from ncu is not proof that its hold remains valid. Never use the raw discovery output as permission to replace local links or bypass documented compiler compatibility.
 
+## Targeted transitive security refreshes need whole-delta review
+
+Direct-dependency upgrades can leave advisory-fixing transitive patches unresolved in an existing lockfile. Inspect actual parent paths with `pnpm why <package> --json`, compare parent ranges with current registry/advisory metadata, and check the declared manager's `update --help`. One verified pnpm invocation is:
+
+```sh
+pnpm update "$PACKAGE" --depth 100 --lockfile-only --ignore-scripts \
+  --strict-peer-dependencies --config.minimumReleaseAgeStrict=true
+```
+
+Run inside the isolated candidate with its consistent private-store environment. Preserve the project's existing age policy rather than copying flags blindly. Omit `--latest`: this is a parent-range-respecting transitive refresh, not permission to override incompatible majors or add direct dependencies.
+
+- Inspect **every** resulting version transition. A targeted update can patch several simultaneously installed major lines. The verified minimatch refresh advanced both 11.0.9 → 11.0.10 and 10.2.5 → 10.2.6. Recording only the initially targeted advisory branch understates the actual diff.
+- Verify every changed line's parent ranges, registry integrity, publication age, package/snapshot keys and graph references. Report constrained older parent branches separately; never infer that the entire tree is repaired.
+- If a change occurs after review starts or completes, retain the original snapshot, diff, logs and verdict unchanged. Freeze a uniquely named next snapshot, repeat clean frozen installation into empty `node_modules` with another empty private store, rerun applicable full gates, and obtain new hash-bound review. Never land using approval of the previous lockfile.
+- To review the exact delta without creating baseline fixtures, reconstruct earlier files **in memory** from base Git blobs plus the saved unified diff, verify their original hashes, then compare with the current candidate.
+- Record all final before/after transitive versions and refresh remote alert observations after landing. Alert disappearance alone is not proof of complete dependency-graph coverage.
+
+## Service continuity checks must distinguish daemons from timed jobs
+
+Do not require every discovered service's execution timestamp to remain identical throughout source maintenance. A timer-triggered oneshot can legitimately execute during the job without any service command from the agent.
+
+When a read-only before/after probe changes, inspect `systemctl --user show <unit> -p Type -p TriggeredBy -p ActiveState -p SubState -p Restart -p NRestarts`, then query the identified timer's `LastTriggerUSec`. Distinguish normal scheduled execution, unexplained daemon replacement and authorized activation. Do not restart anything to make the comparison pass. Require stable identities for the actual updated long-running app services, preserve sampled runtime hashes/mtimes where captured, and explicitly record independent timed-job activity. Timestamp/disk continuity still does not establish loaded-release provenance.
+
 ## Keep independent review outputs immutable
 
 Give each asynchronous or foreground reviewer a unique output path. Never write a controller-generated wrapper or fallback verdict over another reviewer's artifact, even if its completion notification has not arrived. Read and preserve existing content first; keep raw verdicts, input/log digests and the controller's selected-review pointer separate.
