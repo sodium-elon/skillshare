@@ -110,6 +110,32 @@ A commit can have both successful application CI and a failed Dependabot securit
 5. Report both outcomes plainly: application CI succeeded, while automated security remediation remains blocked on the evidenced parent constraint. Neither a locally passing build nor enabled bot settings means security coverage is healthy or all vulnerabilities are fixed.
 6. Finish failure diagnosis and final report enrichment before sealing the receipt checksum. Keep immutable gate/review logs; append uniquely named postlanding evidence and validate the final receipt after the last update. A previous inventory or detailed snapshot must be labeled as such if it predates the final CI/security observations.
 
+## Squash-merged bot patches: verify source equivalence
+
+Where current authorization explicitly permits a tested Dependabot patch/minor merge followed immediately by an app-version bump:
+
+1. Pin the bot author/app identity, head SHA, dependency-only diff, update type, protection and main-push effects. Run applicable gates at that head and independently review the combined dependency delta plus prepared version bump before merging.
+2. Use `gh pr merge --squash --delete-branch --match-head-commit <tested-head>`, never `--admin`; read back the PR and authoritative main to obtain the actual merge SHA.
+3. Compare `git rev-parse <merge-sha>^{tree}` with `<tested-bot-head>^{tree}`. A squash commit has different ancestry; equal trees establish source equivalence, not an available fast-forward from the bot head.
+4. In the exclusively owned candidate, switch to a new maintenance branch at the verified squash SHA while preserving the prepared manifest-only bump. If switching reports overlap, resolve deliberately—no reset/stash/discard. Recompute final hashes, confirm equality to the independently reviewed combined snapshot, and rerun required gates before the bump commit and ordinary non-force push.
+5. Recheck remote main before pushing the bump. Concurrent advancement requires recalculating it and repeating applicable gates/review. Record both bot merge and version commit, read back final SHA/version, and reconcile primary losslessly.
+
+This sequence requires the explicit post-batch bump exception; it does not replace normal same-change SemVer requirements elsewhere.
+
+## Resumable closeout: normalize receipts before retiring candidates
+
+Direct-update and bot preparation paths may store candidate metadata differently. A direct candidate can have `candidate` in the fleet receipt while a bot candidate stores it only in its preparation/landing receipt. Do not assume one path's schema applies to every landed project.
+
+- Before **any** cleanup, normalize and validate every landed project's identity, candidate path/branch, base/bot/landed SHA, version, reviewed hash map and gate records from explicit receipts. Verify paths belong to the correct wrapper. Missing metadata is repairable bookkeeping, not a reason to replay a successful merge or push.
+- Complete fleet-wide cleanup preflight first. Prove each removable candidate's HEAD equals its verified landed SHA, primary/remote reconciliation succeeded and scoped status is clean. Persist its cleanup record outside the worktree **before** removal; mark completion immediately afterward.
+- Make retries phase-aware. An already-retired candidate with verified cleanup evidence is not unlanded work. Resume unfinished verification/receipt phases without another bump, commit, push or destructive operation; preserve failed attempt logs.
+- Fixture-test mixed direct-update/bot schemas and interruption after the first removal. A retry must preserve remote history, version bumps, unrelated worktrees and user staging.
+- Preserve sealed detailed receipts and checksums. For a smaller delivery receipt, create a separately named compact artifact, link immutable detailed evidence, atomically update the latest receipt, and hash/parse the final delivered bytes. Keep large alert arrays/full API responses externally; retain endpoint status, timestamps, counts, severity totals, bounded samples and evidence paths in the compact receipt. An inaccessible endpoint must not become a synthetic zero count.
+
+## Inspect dependency-query schemas before walking parent chains
+
+`pnpm why --json` shapes vary across declared manager versions. Validate actual JSON before traversing it. One observed pnpm 12 form is an array of `{name, version, path, dependents: [...]}` nodes with `depField`, `deduped` or `circular` markers; older consumer code may expect package-root objects containing `dependencies`/`devDependencies`. An empty result from a mismatched walker is a harness error, not proof that no vulnerable parent path exists. Retain raw output, support the observed schema explicitly, and cross-check parent edges against the lockfile and current registry ranges.
+
 ## Bot ecosystem coverage: honest N/A versus missing work
 
 A Python project with `dependencies = []`, no build/optional dependency requirements and no Actions workflow has no routine bot version-update target to invent. Conversely, a stdlib application can still maintain third-party GitHub Actions that warrant weekly bounded Actions coverage. An inline `pip install pytest==...` workflow command does not by itself create a supported pip dependency manifest; do not claim pip coverage from it.
