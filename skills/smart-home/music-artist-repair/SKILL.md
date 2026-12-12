@@ -409,7 +409,20 @@ a historical high score is not a guarantee of current sensitivity.
 ### HA playlist discovery without dispatch
 
 For an HA voice request that finds a playlist but never plays it, inspect DJ's
-actual tool transcript before touching transport or credentials.
+actual tool transcript before touching transport or credentials. John's correction:
+playlist repair starts with DJ's skill-owned research workflow, not an infrastructure
+detour. Require current-request online search → opened live Apple Music page →
+exact title/curator/ID/storefront/track evidence → selection → dispatch. Do not
+reuse an already-failed broad-recommendation title merely because its public page
+exists. Check what the skill already requires and what the actual turn did before
+claiming missing lookup caused failure. A fresh read-only DJ probe verifies research
+behavior, not Alexa name resolution or physical playback. Inspect the probe's real
+tool trace, not just its self-report. If the failed live turn already searched and
+opened the correct page, acknowledge that the research gate worked; do not keep
+adding skill prose or claim lookup alone fixes downstream selection. Preserve
+installed-only incident guidance when installing a scoped source-owned skill
+correction. Keep workflow recovery, readiness recovery, and playback selection
+as separate acceptance gates.
 
 John requires exclusive Apple Music/Alexa dispatch for ALL DJ song/playlist
 starts, including text channels. A skill-only prohibition can be ignored: trace
@@ -426,8 +439,16 @@ Review hook session/turn propagation, manifest discovery and every channel's
 exposed toolsets, not just helper tests. The ordinary registry handler receives
 session_id but not turn_id; enforce SESSION-scoped skill readiness (a `sessions` set keyed by session_id, NOT a per-turn `turns` set — the per-turn coupling silently dropped playback) in the public
 pre-tool hook, using the host-owned turn_id. Test real skill loading through
-model_tools, transition to a new turn, and reload to regain permission. Native
-plugin.yaml discovery is mandatory; manually constructing a manifest hides
+model_tools, transition to a new turn, and reload to regain permission. Compression
+can copy a successful skill-load result into a new internal session without
+carrying its in-memory readiness. Compare lineage and identical copied tool-call
+IDs before blaming stale code or restarting. For this explicit pre-transport
+readiness denial only, reload the FULL skill without `file_path` in the current
+session and retry the current authorized, verified command once. Never replay a
+historical request, retry an accepted/ambiguous dispatch, or bypass another guard.
+Test with the real host and mocked transport: new-session denial sends nothing;
+a real full reload restores access. See `references/playlist-research-and-dispatch.md`.
+Native plugin.yaml discovery is mandatory; manually constructing a manifest hides
 missing packaging. Bind dispatched lifecycle writes to the same request key and
 successful receipt in the current turn; a failed retry invalidates old receipts.
 Validate receipt target/command/acceptance_kind and reject error-bearing output.
@@ -452,6 +473,32 @@ remain read-only. Verified named playlists use `Play the playlist TITLE on Apple
 through the existing `ha_conversation.py --script play_alexa_media` helper.
 Do not force a verified playlist through a song-only resolver or call browser
 Preview Echo playback. Resolution is not dispatch; HA acceptance is not audibility.
+
+For repeated wrong named-playlist selection, inspect the installed AMP custom
+branch and the exact manifest-pinned AlexaPy source, not merely current upstream.
+The custom TextCommand route is natural-language resolution, not an Apple catalog
+ID operation. Replay fully inspected command-construction methods only with fake
+accounts/devices and a capture-only transport to distinguish local rewriting from
+provider resolution without speaker tests. In AlexaPy 1.40.0, `run_custom` accepts
+but drops `customer_id` before `send_sequence`; establish device/login/link-owner
+mismatch read-only before attributing an incident to that upstream defect. A
+station label is evidence for a hypothesis, not proof of default fallback. Compare
+full public playlist track counts before using absent-track evidence, and separate
+public storefront availability from linked-account entitlement. Expanded Amazon
+activity requires an authenticated view; name that access boundary rather than
+inventing a handler. Preserve working telemetry and never turn another green
+verification test into a claimed selection fix. Approval-gated read-only log
+inspection must remain pending, not be retried in disguised form.
+
+If research and readiness succeeded but named-playlist selection still fails,
+inspect whether the existing helper sends generic `custom` text or a supported
+provider-bound music query. A scoped, approved trial can bind `APPLE_MUSIC` and
+`playlist TITLE` inside the SAME guarded helper/HA endpoint, leaving all other
+media kinds unchanged. This is a falsifiable alternative, not a proven cure or
+catalog-ID binding. Preserve original-command receipts, conservative correlation,
+one dispatch, no fallback, rollback, and user-owned physical testing. Verify the
+installed helper with mocked transport; retain the unresolved audible gate. See
+`references/playlist-research-and-dispatch.md` for source semantics and tests.
 
 Verify the updated installed skill with a fresh, explicitly read-only real-DJ
 workflow-plan probe and contrast find-only wording. Assert its tool trace contains
@@ -604,6 +651,131 @@ assuming a gateway restart broke the wake detector. Diagnostic history:
 7. Deploy only within authorization, verify byte-identical source and loaded
    configuration, then perform controlled physical testing. Manual plugin copies
    and a running service are deployment evidence, not audible playback evidence.
+
+## Failed retests require repair progress, not status narration
+
+When John asks what is being done after a failed physical retest, advance the
+investigation with real tool evidence in that turn. Repeated explanations that
+there is no proven fix, hypothetical next-step lists and requests for already-
+granted approval do not constitute repair progress. Lead with newly verified
+findings or a specific actionable blocker, not another apology/status cycle.
+A diagnostics-only patch is not the requested selection repair; keep the
+original acceptance criterion open rather than treating truthful failure
+reporting as task completion.
+
+Record trial activation and the failed retest in the shared task handoff, not
+only the current chat. Earlier source-only reports can become stale. Reconcile
+latest authorization, installed hashes and actual tool receipts before telling
+another agent that nothing was deployed. John's description of default Apple
+Music starting is an audible symptom, not proof of provider fallback internals.
+Do not respond with another blind playlist-name variation.
+
+Inspect the actual HA integration version, live command handler and relevant
+logs before proposing an upstream upgrade. A manifest dependency pin is not
+proof of the loaded library version. An HTTP/2 read failure may explain missing
+telemetry but does not establish wrong-selection causality; an old version or
+a newer release is not itself a demonstrated fix. See
+`references/named-playlist-default-playback.md` for the investigation ladder.
+
+## Repair ownership, approvals and test-readiness notifications
+
+John's “proceed and let me know when fixed” requires a genuinely executing owner
+or an immediately surfaced actionable blocker—not a task comment followed by
+silence. Before reporting that repair is active, verify board state, current run,
+worker liveness and the session belonging to THAT run. A historical session ID,
+queued card, notification subscription or added evidence is not a resumed worker.
+After an authorized continuation, perform the supported resume/dispatch transition
+and verify it; do not silently relaunch unrelated queued work.
+
+Carry granted permissions into each worker's actual starting context and check
+that they were consumed. A comment appended after a worker stops does not restart
+it. Distinguish missing consent from missing authenticated evidence and from a
+tool-policy denial. Never ask John to grant the same read-only approval again;
+use the supported approval path for the exact denial without disguising it. If
+Amazon activity needs a signed-in view, request the single failed request's
+expanded transcript/response/resolved item, with identifiers cropped—not passwords,
+new playback or another generic permission question.
+
+Keep one owner on the unresolved acceptance criterion. Do not allow reviewers to
+inherit the parent's Kanban lifecycle authority or block/complete its repair task.
+Avoid auto-decomposition loops that repeat completed telemetry/catalog/guard audits
+while the decisive external evidence is missing. A legitimate blocker should
+produce the smallest user action immediately, not another cohort of workers.
+When John says “too much time,” inspect live work and approvals first, stop
+redundant audits and report the exact blocker concisely; no apology/status cycle
+or invented fix ETA. Estimate a bounded next decision only when evidence supports
+it, and state whether any work is actually running.
+
+For “tell me when to try,” subscribe the verified originating chat/topic and make
+READY FOR USER PLAYLIST TEST a specific handoff: a selection-relevant correction,
+required activation approved and verified, and one user-owned test with expected
+observable outcome. Terminal task notifications are not a readiness signal by
+themselves. Reconcile stopped/blocked/triage/redecomposed states before claiming
+continued progress. No unsolicited playback or merge follows from notification
+permission. See `references/repair-handoff-and-readiness.md`.
+
+## Pre-merge user trials and independent telemetry
+
+When John explicitly approves testing so he can request a NEW playlist before
+merging, prepare the scoped reviewed trial, preserve rollback and let him initiate
+the new request. This is not merge approval or permission to replay historical
+requests or launch unsolicited audio. Do not ask again for the same approval.
+
+Inspect the actual loader before restarting anything. DJ may spawn
+`ha_conversation.py` fresh per dispatch, importing the verifier in that subprocess.
+For that verified boundary, an installed verifier update needs no gateway restart;
+in-process plugin changes still require scoped activation. Verify the installed
+caller, interpreter and import rather than assuming repository code is live.
+
+Do not weaken the clean-main release installer to accept a dirty checkout. An
+explicitly authorized pre-merge trial needs its own narrow installation record:
+validate the installed baseline against the deployment manifest, reject unexpected
+drift, back up overwritten files, record authorization and source/target hashes,
+atomically replace only reviewed files and verify equality. Keep the release
+manifest honest; record intentional trial drift separately and reconcile it at
+rollback or the later approved release. Never copy an entire dirty plugin or
+silently include an unrelated guard follow-up. Honor any stronger current source
+policy or tool denial rather than treating this procedure as blanket permission.
+
+Fresh Alexa history or HA `last_updated` does not refresh independent media
+telemetry. Distinguish stale/invalid media timestamps, command observed/no media
+change, explicit correlated rejection, fresh changed media and physical playback.
+An old snapshot at inspection can still be AFTER the original dispatch: compare
+actual timezone-aware times. Empty history response is inconclusive; track metadata
+does not uniquely identify a playlist. Preserve bounded polling and no automatic
+replay. John's audible report outranks conflicting stale telemetry. A diagnostics
+repair must not be announced as fixing Amazon's playlist selection.
+
+See `references/pre-merge-playback-trials.md` for the verification and regression
+matrix.
+
+## Downstream integration updates and user-owned acceptance tests
+
+When John authorizes an integration update and required HA restart but selects
+“I’ll initiate playback tests”, preserve that distinction through recovery and
+reporting. Do not start music, change account linking/defaults, upgrade HA Core,
+or merge Hermes changes under that permission. Ask for the missing permissions
+in one scoped decision rather than drip-feeding approval requests.
+
+Back up the complete installed integration, compare it with its exact upstream
+release to identify local patches, and check whether the target release preserves
+their behavior before replacement. Stage an official versioned release, validate
+its manifest/compatibility, verify installed file hashes, then check fresh startup
+logs and actual entity availability after the authorized restart. A successful
+restart command or manifest pin alone does not prove a healthy loaded integration
+or the actual imported dependency version. Keep rollback directories OUTSIDE
+`custom_components` so discovery cannot mistake a backup for another integration.
+
+If startup fails during dependency replacement, prioritize restoring service and
+inspect the fresh error before another attempt. Reconcile against upstream fixes;
+a bounded reapplication after verified recovery can be justified, but do not
+blindly loop restarts or manually force conflicting package versions. Separate
+old persisted log errors from the latest startup. Cleared stale metadata and an
+available Echo prove software recovery, not correct playlist selection. End with
+“ready for your test” when John's physical result is still required, not “fixed”.
+
+See `references/alexa-integration-upgrade-verification.md` for the scoped upgrade,
+rollback and dependency-transition verification recipe.
 
 ## Deployment — the live plugin is NOT the repo copy
 
