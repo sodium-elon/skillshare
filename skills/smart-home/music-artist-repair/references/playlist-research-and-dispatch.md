@@ -149,3 +149,59 @@ Carry granted permissions into actual worker context; do not ask for them again.
 Avoid repeated decompositions and diagnostic-only audits when they cannot answer
 the unresolved selection question. Report a precise blocker immediately rather
 than an apology/status loop, invented ETA, or another blind physical retry.
+
+## 5. Entry-point parity and release closure
+
+Treat these as independent acceptance gates:
+
+- Telegram request: DJ research → skill readiness → guarded dispatch → physical
+  outcome confirmed by the user.
+- Alexa/Hermes request: microphone/transcription → specialist classification →
+  DJ → the same research/readiness/dispatch path → physical outcome.
+
+After one entry point works, test the exact equivalent transcript through the
+actual classifier with dispatch disabled. Capture its real profile decision,
+not a mocked verdict. Inspect the relay's target profile and helper ownership.
+If an import resolves to a source checkout, explicitly verify its equality with
+installed code; do not call it a live resident-gateway execution. A successful
+classifier probe proves routing only, not microphone capture or audible playback.
+Native Alexa music commands outside the Hermes skill bypass DJ entirely. Do not
+redesign that route just to demonstrate parity inside the existing Hermes entry.
+
+For an authorized multi-repository commit/merge/restart:
+
+1. Inventory dirty source and legitimate installed-only procedural guidance in
+   the application, integration and shared skill-library repositories. Version
+   skill references, not private artist vocabulary, aliases, listening records,
+   credentials or runtime snapshots. Preserve known installed helpers.
+2. Use isolated feature worktrees and exact path staging. Inspect applicable
+   package/version policy on current remote main; absence of an applicable
+   manifest is not permission to invent one or bump unrelated packages.
+3. Run canonical tests AND CI formatter/linter/build gates. Following a push,
+   identify the new head SHA/run ID before watching CI: an immediate PR check
+   query can still expose the previous failed run. Never merge against that
+   stale result; confirm the latest head's successful checks.
+4. Retrieve and evaluate every required independent review of the final combined
+   diff before merging. Prior approval of one helper does not review newly added
+   verifier/test changes. Do not retire a worktree while a reviewer still reads
+   it. If work must pause for asynchronous results, report that honestly rather
+   than merging early or implying review completion.
+5. Verify requested reviewer assignments by reading GitHub back. If a repository
+   rejects a request because the reviewer is not a collaborator, record that
+   precise limitation; do not silently grant access, fabricate approval or claim
+   assignment. Keep explicit user merge authorization separate from GitHub review.
+6. Read back actual merged state. Reconcile primary main checkouts losslessly:
+   inspect residual differences, back up owned dirty files, preserve unrelated
+   changes and avoid blanket resets. For a squash-merged branch, require verified
+   merge plus tree/patch equivalence before deleting its local branch/worktree.
+7. Use the clean-main source-owned installer. Already-matching trial files may
+   need no recopy but still require their release manifest to point at the merged
+   source. Verify all managed files and preserve profile-private extra references.
+8. Activate only authorized owning services through a supported control context.
+   If that context rejects service control, retain an explicit external activation
+   handoff; do not disguise the same action via scripts, scheduling or another tool.
+   This is a scoped activation boundary, not a permanent tool-capability claim.
+9. Read back new process identity/start time, health and required tool exposure.
+   Existing active services with unchanged identities prove continued operation,
+   not a restart. Report merged, installed, restarted and physically tested states
+   separately, and do not close an outstanding gate with green unit-test counts.

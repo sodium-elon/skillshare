@@ -889,6 +889,24 @@ competing toolsets (e.g. spotify) are disabled.
 
 ## Consolidating work and reporting
 
+John expects equivalent listening requests through Telegram and the existing
+Alexa/Hermes entry point to share DJ's research, readiness and guarded dispatch
+workflow. A Telegram success does not close spoken Alexa acceptance. Verify the
+exact transcript through the real classifier without dispatch, trace the chosen
+profile to the same helper, and reserve microphone-to-audible proof for his test.
+Native Alexa music outside Hermes bypasses DJ; explain that boundary rather than
+building another entry point. See `references/playlist-research-and-dispatch.md`
+for the cross-entry-point and multi-repository release checklist.
+
+For “commit all related skills and fixes, merge, then restart,” inventory both
+source and installed procedural changes, including the shared skill-library owner.
+Preserve personal runtime data separately. Required independent reviews must
+FINISH and be read before merge; keep their worktrees intact until they finish.
+A dispatched review, prior partial review or assigned human reviewer is not a
+completed review of the final combined diff. Track installed-source equality,
+merged-source release records, restart and new-process health as separate gates.
+Report any blocked gate plainly without calling the whole release complete.
+
 John explicitly rejects treating accumulated uncommitted work as a vague reason
 to stall. Inspect it: integrate valid behavior and tests, replace obsolete
 routing, and remove unused experiments after checking references. Avoid blanket

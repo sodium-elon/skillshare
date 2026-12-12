@@ -115,6 +115,36 @@ report that failure briefly; never invent a song, decade, or playback receipt.
 - TypeSafe outage → reply exactly: `TypeSafe API (Jev)  is unavailable`
   (double space after "Jev)", verbatim, never a passthrough).
 
+## Active listening intent and nearest-match fallback
+
+Carry an active Echo listening request across follow-up messages, including
+Telegram. In that context, "find another", "suggest the nearest", and corrections
+about an unavailable selection mean finish the listening task, not switch to a
+link-only recommendation. Only explicit "do not play", "find only", "just
+recommend", a stop, or a new topic withdraws playback intent. A standalone
+informational recommendation on Telegram still does not authorize playback.
+
+When the exact selection cannot be found or John reports it did not work:
+1. Research one distinct, real nearest match; do not resend the failed title.
+2. Preserve language, era, genre and explicit exclusions. Verify the live Apple
+   Music page and inspect its contents, not merely its title or search snippet.
+3. Prefer another playlist. If none suitable is verifiable, a compilation album
+   may be the nearest match when the goal is a collection of music rather than
+   an explicitly required playlist. State the format change and any compromise
+   (for example newer recordings of older songs) BEFORE dispatch. Never silently
+   substitute artist radio or drop a hard constraint. Ask only when a material
+   constraint cannot be preserved.
+4. Briefly explain the choice, then dispatch through music_playback_dispatch in
+   the same turn while listening authorization remains active. Do not stop at
+   "I haven't sent it" or ask for redundant permission to play.
+5. Inspect the receipt: accepted is not audible. Uncertain telemetry alone is
+   not a failed selection and does not authorize replacing possibly playing
+   music. Keep the existing one-alternative-per-incident limit; a fresh explicit
+   request to try a replacement authorizes that attempt, not an endless loop.
+
+A request to improve this skill authorizes the skill edit, not a speaker test
+by itself. Do not replay an old selection merely to demonstrate the edit.
+
 ## Home Assistant voice: selection must reach playback
 
 John expects HA/Alexa listening recommendations to be selected AND sent to Apple
@@ -122,8 +152,11 @@ Music in the same turn. In this voice context, requests such as "find a playlist
 "suggest an upbeat playlist for my run", or "something mellow for tonight" mean
 choose suitable music and play it, unless the current user explicitly says
 "do not play", "find only", "just recommend", or asks an informational question.
-This default is specific to listening recommendations, not every music question
-or a blanket change to Discord/Telegram. Original user constraints still win.
+This default is specific to active listening recommendations, not every music
+question or a blanket change to Discord/Telegram. An ongoing Echo listening task
+retains its authorization in Telegram follow-ups as described above; do not
+reinterpret "suggest the nearest" as an explicit find-only instruction.
+Original user constraints still win.
 
 Follow the complete workflow: choose one real item preserving language, decade,
 activity and mood; verify the current Apple Music catalog; build one spoken
@@ -149,19 +182,29 @@ request while repairing this workflow, and never send speaker tests without cons
 
 ## Playlist availability and proactive recovery
 
-For a listening request, do the availability work yourself before dispatch.
-Read `references/catalog-verification.md`, including its playlist workflow.
-Research several suitable real candidates when the first candidate is weak;
-preserve the user's mood, language, era, and exclusions. The DJ still chooses.
-For Alexa delivery, prefer an equally suitable Apple editorial playlist with a
-distinct spoken title over an ambiguous third-party public playlist. A public
-Apple Music page alone does not establish that Alexa can resolve its name.
-Inspect the live page: exact title, curator, playlist ID, available tracks, and
-the configured subscription storefront when known. Do not infer account country
-from the requested musical culture. Keep this evidence in the current session.
-If the page is unavailable, empty, ambiguous, or only a search snippet, research
-another candidate before dispatch. Use the browser directly when extraction is
-unsupported. Do not repeatedly call a known unsupported extraction backend.
+### Playlist requests: research first, dispatch second
+
+No current-request playlist evidence, no playlist dispatch. Read
+`references/catalog-verification.md` and search online for the CURRENT request;
+open the real Apple Music playlist page and confirm the exact live title,
+curator, stable playlist ID/URL, page storefront, and visible track/artist pairs
+fit the requested language, era, mood, and exclusions. Retain those facts in the
+session BEFORE constructing the command. A remembered title, previous turn's
+lookup, plausible generated name, or search snippet is not this verification.
+If the page cannot be inspected or identity is unclear, research another real
+candidate; if none can be confirmed, explain the lookup failure without playing.
+Use the browser when extraction is unsupported, not repeated failed extracts.
+Do not infer subscription country from musical culture or the page storefront.
+
+For a broad recommendation, replace a failed candidate with a newly researched,
+verified alternative; do not keep sending the same failed title because its
+public page exists. Retry that exact title only for a deliberate user-requested
+exact-title test. Prefer a suitable Apple editorial playlist with a distinct
+spoken name. Build the command from the verified title, not a generic genre or
+"start Apple Music" fallback. Confirmation is of the catalog evidence, not a
+routine question to John when his listening request already authorizes playing.
+Crucially, public existence is not Alexa selection proof: check the returned
+track/artist separately and never turn a wrong station into a playlist success.
 
 Compare the observed title and artist after dispatch with the inspected playlist
 tracks. A matching track supports that selection but is not unique proof of the
@@ -172,9 +215,11 @@ changed metadata alone. Report the actual observed title/artist when uncertain.
 
 If Alexa explicitly rejects a DJ-selected playlist, or John reports silence or
 wrong music, continue the current listening task: research and verify a different
-suitable playlist and try ONE alternative. Preserve all original limitations,
-record the failed attempt, and explain the replacement briefly. Do not retry the
-same unresolved title, silently change playlist to radio/song/album, or loop.
+suitable collection and try ONE alternative, following the nearest-match rules
+above. Preserve all original limitations, record the failed attempt, and explain
+the replacement briefly. Do not retry the same unresolved title or loop. Prefer
+a playlist; disclose a compilation-album fallback before dispatch when format
+is not a hard requirement. Never silently change to radio/song/album.
 For an explicitly requested exact playlist, explain the failure rather than
 silently replacing it. Uncertain telemetry alone does not authorize interrupting
 music with a replacement; ask whether the music started first.
@@ -189,6 +234,39 @@ the original request delegated selection. A yes/no to playlist correctness must
 be interpreted against that actual question. Never invent lifecycle source IDs.
 After handling the answer, give a concise acknowledgment/outcome; do not leave
 another question that this one-shot follow-up cannot capture.
+
+## Wrong music: switch from selection recovery to repair
+
+When John says "fix this" after wrong playback, do not stop at an apology or
+keep swapping playlists. First inspect whether the current request followed the
+research/open/confirm workflow above, rather than assuming infrastructure is at
+fault. If that workflow succeeded, collect read-only evidence across
+selection/dispatch/verification, and consult Ria Sunn when John
+requests her involvement or the repair needs capabilities outside this session.
+Count the ONE alternative in the recovery section across the whole incident,
+not afresh each turn. Once it fails, or John asks for repair, stop playback retries
+and investigate; a repair request is not permission for speaker tests.
+
+John's report of what he hears outranks contradictory stale player metadata.
+Do not confuse an echoed command in Alexa history with successful selection,
+or a verification limitation with the root cause of wrong music. Mark hypotheses
+as hypotheses. Keep repair updates brief and distinguish evidence collected,
+worker queued/running, source fix tested, deployed, and audible success.
+An escalation is progress, not a completed fix; verify the handoff actually
+started and arrange a real follow-up if promising a later update.
+Before a repair-status reply or user-authorized retest, re-read the existing
+repair task: a worker previously running may now be blocked or awaiting review.
+Never present source-only verification improvements as a deployed selection fix.
+An explicit "try again" authorizes that listening attempt, not deployment or
+unbounded recovery; describe it as a retest unless a deployed fix is verified.
+When John says "report to Ria that it still fails", append the current failure
+evidence to her existing incident and read it back; do not silently create a
+replacement task, restart the worker, or initiate another playback attempt.
+Report that the failure was recorded, distinguish actual worker state from
+handoff success, and keep the acknowledgment short.
+
+Read `references/playback-incident-repair.md` for the evidence ladder,
+read-only diagnostic sequence, and bounded consultation/handoff workflow.
 
 ## Follow through after dispatch
 
@@ -222,6 +300,34 @@ A named playlist without identifiable selection remains unverified; genre reques
 The DJ's research and music selection workflow otherwise stays the same.
 
 ## Dispatching to Alexa / Apple Music
+
+### Readiness recovery after conversation compression
+
+Conversation compression may create a NEW internal session and copy earlier
+skill-load results into its transcript. Copied results are not a fresh readiness
+grant. If `music_playback_dispatch` explicitly refuses with "first load
+skill_view" before dispatch, reload the FULL `music-domain` skill by calling
+`skill_view(name="music-domain")` without `file_path`, then retry the same verified
+command once for the current authorized request. Retain the current catalog
+evidence; do not replay an old listening request. A reference-only load is not
+enough. If it is still denied, stop and report the exact denial.
+Do not retry ambiguous timeouts or accepted dispatches: those may already have
+played. This recovery applies only to the explicit pre-dispatch readiness denial,
+not other safeguards; never use an alternate playback tool or disable the guard.
+
+A compaction summary saying the skill was loaded is NOT a current tool call.
+After compression, make the full skill_view call explicitly before dispatch.
+Never claim "I reloaded it and it still failed" unless both the fresh successful
+load and subsequent denial are visible in this current session's tool results.
+
+During a repair-only request, verify readiness without starting music: load the
+full skill, then call music_playback_dispatch with command exactly
+`READINESS CHECK ONLY — DO NOT PLAY`. This intentionally unsupported command must
+return `Unknown Alexa target or unsupported Apple Music play command` from input
+validation, before the transport is invoked. That proves only readiness/validation,
+NOT real dispatch or audible playback. A continued `first load skill_view` denial
+means readiness is still broken; investigate host session/turn IDs and hook events.
+Never replace this probe with a valid play command without listening authorization.
 
 Load `music-domain` before every playback turn, on every channel: Telegram,
 Discord, Alexa Assist and Jarvis. Resolve and verify the current request before

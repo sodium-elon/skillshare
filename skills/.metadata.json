@@ -67,16 +67,16 @@
       }
     },
     "finishing-a-development-branch": {
-      "source": "github.com/obra/superpowers/finishing-a-development-branch",
+      "source": "https://github.com/obra/superpowers.git/skills/finishing-a-development-branch",
       "type": "github-subdir",
-      "installed_at": "2026-12-03T19:26:35.433273773Z",
+      "installed_at": "2026-12-12T04:00:19.862607386Z",
       "repo_url": "https://github.com/obra/superpowers.git",
       "subdir": "skills/finishing-a-development-branch",
-      "version": "22f0b46",
-      "tree_hash": "3b1205aa5038c71946077dd63b9e71b447729e70",
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "version": "522986d",
+      "tree_hash": "bc18502178eac4b317ac25466abf3b593e0d2277",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "file_hashes": {
-        "SKILL.md": "sha256:8db5a922b242dd4e1bf824cb91c13b3e8d8e8a86d6ceaf7f0774eb9cce909d65"
+        "SKILL.md": "sha256:7824c297fbe22e14d21d7622c7ebdc24c23aac3e2887762586ab2de860a8f9b9"
       }
     },
     "iptvchannels-maintenance": {
@@ -110,13 +110,14 @@
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
-      "installed_at": "2026-12-11T04:01:15.09854993Z",
+      "installed_at": "2026-12-12T04:00:28.758327504Z",
       "file_hashes": {
-        "SKILL.md": "sha256:68fe10dd36be60473d07d6df20faccc81098d4ccb750f256706b885ad99216e5",
+        "SKILL.md": "sha256:5f1bc5f55680af2a9933ec3e89955996c6623968ea8fff7938288511e25205aa",
         "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
         "references/artist-vocabulary.txt": "sha256:74cbd1feefb9418764f5bf8552c02d618ba35165f77361ca9f0cb06597719e6a",
-        "references/catalog-verification.md": "sha256:d5f5d0e7c528c31aeba75e15c1cd151a17893d6561a01d579da34a438363d87a",
+        "references/catalog-verification.md": "sha256:5bbcc82c2fc9866fd2b8a7e4db93218e6a99a145998fc21943fd69b10af01a1a",
         "references/playback-contract.md": "sha256:3f6d91b1b7368782e0a5e96c5590e6a555dcad1084b461f7714235f3df8a6bda",
+        "references/playback-incident-repair.md": "sha256:0a088b1b1013b391878faef77f6f3a1f679392ba71891190ed67e5e1abff1d9e",
         "scripts/recent_selection.py": "sha256:2633a5aca003bc0197a4b94e05db0d3e05b11c3fbd6bd30ab1a1b25f876a3834",
         "scripts/resolve_music.py": "sha256:ecd4cb3734715d4470ac7e5cb4066ee36a31cfddda386c461e7b4afb635d7d1b"
       },
@@ -200,14 +201,14 @@
     "skillshare": {
       "source": "https://github.com/runkids/skillshare.git/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-11T04:01:12.539541678Z",
+      "installed_at": "2026-12-12T04:00:26.04572748Z",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "d5c56a1",
-      "tree_hash": "ea3d58a7c9b05d57f972bae226022f7720090ace",
-      "commit": "d5c56a1230ed610cb1a25e65d2ce211e41e000c5",
+      "version": "f9af9ff",
+      "tree_hash": "6f18b352392d0be330494fab8d17ce74db7f23e7",
+      "commit": "f9af9ffdfb70c550afe5d438afb53d0aa9fb79b8",
       "file_hashes": {
-        "SKILL.md": "sha256:37208a6d4f74a7eb148fea3013bb2c808e72d9ee75432307fb93dae2618f82b2",
+        "SKILL.md": "sha256:958a1b044f36ae7838c79e4d85f3cc1744cd4fc83719ecf86585b7fc8b346e72",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:ccd919883c202be50105160d47f9b9d0c5b09a0b0b75de305e291688be071782",
@@ -215,15 +216,15 @@
         "references/extras.md": "sha256:6956854a58e667338edb4e471417b9251734745c08640f5b960f3a93960dec15",
         "references/hooks.md": "sha256:bf9cd07084de91dfb418b5c65f95d2171df95363eacc755ed803b606eee6854b",
         "references/init.md": "sha256:bd5206d3f614c6c32b1c930cc07dd93fe893bb041838af12b612f17f55af78e3",
-        "references/install.md": "sha256:639943cdf118d7d17713e48f2e8f81a8185727ab7cf27187d19e5e02319ae760",
+        "references/install.md": "sha256:dab737a19d14bdf46b5c706ae117a1e0a91855ef3b1173f1708e9280cbd2f912",
         "references/log.md": "sha256:f726e59328ac1cb367cd7d5eaa257149d7f56ef5c650d9e0f9c7a091c0f9c442",
         "references/mcp.md": "sha256:1ebd55fd4050c8ed6e44b38341d1640c9e41f004b639f091ef1e31a4c31da6b3",
         "references/memory-review.md": "sha256:e9fabed005f282c6702788bfe1a01aeca986184d48eadccf3ef0e9f4e465f5e3",
         "references/native-agents.md": "sha256:31b8b5255344310cf259dac99eff19e609ca3d6b99558e66a7cbe5033e2f02d4",
-        "references/plugins.md": "sha256:ed8efab2a0cd6912bdd3fa36498cffff6dbe6c64b71a7c86b44b63c0e43954fc",
+        "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
         "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
         "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
-        "references/targets.md": "sha256:6a6dd6055da0e0873f37a55ac452d3f57d91623fee746fb04d487222c54a8d45",
+        "references/targets.md": "sha256:d5c443eb7dedbe60c641fdbe37731af5b52aa8617822708af73f5f46c8815c2b",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }

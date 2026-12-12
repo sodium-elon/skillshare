@@ -65,6 +65,18 @@ references/artist-vocabulary.txt if new.
 
 ## Named playlists for Alexa
 
+Search → open → confirm → select → dispatch. Before the playback tool call,
+record CURRENT-request evidence from the opened Apple Music page: exact live
+title, curator, stable playlist ID and final URL, page storefront (account
+storefront only if actually known), and visible track/artist pairs with whether
+the list is partial or complete. Explain why the selection fits the requested
+language/era/mood. Generate the spoken command from that confirmed identity.
+Do not reuse a failed candidate for a new broad recommendation: research and
+confirm a different suitable playlist. An explicit exact-title test is distinct.
+Do not dispatch based on history, a search snippet, invented names, or a page
+you could not inspect. If verification fails, continue research or report that
+failure; never silently start default music, a station, or another media kind.
+
 Before dispatch, inspect a real live Apple Music playlist page, not just a search
 snippet. Retain the title, curator, stable playlist ID/URL, storefront, and the
 visible title/artist track pairs in the session. Clearly distinguish a partial
