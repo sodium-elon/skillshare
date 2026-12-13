@@ -110,12 +110,13 @@
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
-      "installed_at": "2026-12-12T04:00:28.758327504Z",
+      "installed_at": "2026-12-13T04:00:47.547741775Z",
       "file_hashes": {
-        "SKILL.md": "sha256:5f1bc5f55680af2a9933ec3e89955996c6623968ea8fff7938288511e25205aa",
+        "SKILL.md": "sha256:fae8b8c38c1e647a23eb16905c2f56d8da3fed5cd99e19b17f09126f190ce403",
         "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
-        "references/artist-vocabulary.txt": "sha256:74cbd1feefb9418764f5bf8552c02d618ba35165f77361ca9f0cb06597719e6a",
-        "references/catalog-verification.md": "sha256:5bbcc82c2fc9866fd2b8a7e4db93218e6a99a145998fc21943fd69b10af01a1a",
+        "references/artist-vocabulary.txt": "sha256:57449d0b3b85d36d39ff62905a7645a3800475d83414e4b7798fd0329af82ce0",
+        "references/catalog-verification.md": "sha256:ee2dd1d8b2727bad3339f324b618b515954581df79c60fa21036a77f634b76b1",
+        "references/listening-completion-regressions.md": "sha256:29b863d45ed7ae7f5322715534da613a8b3636d500afd7aa460d0067b153f058",
         "references/playback-contract.md": "sha256:3f6d91b1b7368782e0a5e96c5590e6a555dcad1084b461f7714235f3df8a6bda",
         "references/playback-incident-repair.md": "sha256:0a088b1b1013b391878faef77f6f3a1f679392ba71891190ed67e5e1abff1d9e",
         "scripts/recent_selection.py": "sha256:2633a5aca003bc0197a4b94e05db0d3e05b11c3fbd6bd30ab1a1b25f876a3834",

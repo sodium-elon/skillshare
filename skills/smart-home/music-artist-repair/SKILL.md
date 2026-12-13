@@ -793,9 +793,12 @@ Before claiming a fix is testable live, check WHICH copy, in this order:
 2. `grep -n "def resolve" ~/.hermes/plugins/voice_stack/music.py` and check for
    the new seam markers (`select_route`, `execute`, `music_routing.py` present).
    Compare `sha1sum` against the repo file.
-3. Confirm the gateway unit that owns the voice pipeline and restart it by
-   systemd `--user` name (`systemctl --user show -p MainPID hermes-gateway.service`),
-   not by killing PID — the PID will respawn under a new number.
+3. Identify the owning gateway and the changed file's execution lifetime. Read
+   service PID/start time when permitted, but do not assume every installed-file
+   change requires service control. A fresh helper subprocess loads its verifier
+   on each dispatch; resident routing/plugin changes require scoped activation.
+   Use only a currently supported authorized control path, never a PID kill or
+   a disguised retry after a lifecycle denial.
 
 Divergence is BIDIRECTIONAL — do not assume the repo is always ahead. Check both
 directions: the repo's working tree OR a branch can be ahead of the installed
@@ -888,6 +891,37 @@ plugin's toolset appears, enabled, with the expected tool name, and that
 competing toolsets (e.g. spotify) are disabled.
 
 ## Consolidating work and reporting
+
+### Playback evidence, activation and closure corrections
+
+John expects approved repair work to advance to verified closure, not repeated
+approval questions or restatements of an old blocker. Re-read the latest task
+comments, PRs and installed state before saying what remains unresolved; a newer
+reporting fix may be distinct from an already merged selection fix. Do not equate
+an unidentified job ID with a nearby task, or claim finalization merely because
+a reviewer marked the task done. Search the actual job source and available
+completed outputs; if identity remains unresolved, finish the verified repair
+and distinguish that result from the unclosed identifier.
+
+An unverified command/history match is not proof of playback failure. Preserve
+independently fresh changed music observations without upgrading request
+attribution or playlist identity. Once John confirms correct audible playback,
+acknowledge it rather than requiring another test or automatically replaying.
+Exercise installed evidence handling with synthetic clocks and negative cases,
+then inspect a real read-only DJ probe's tool trace—not just its answer.
+
+Inspect the caller's execution lifetime before prescribing activation. A changed
+verifier imported by a fresh helper subprocess per request can be effective
+without a gateway restart; a changed resident plugin is different. Explain this
+with installed-path/import evidence, even when a generic installer recommends
+restart. A terminal lifecycle denial does not prove a broken controller or an
+external-shell-only recovery: inspect the supported user-issued `/restart`
+command, drain/supervisor handoff and notification path. Do not synthesize user
+commands or evade a guard. Passing controller tests is not operational restart
+proof, and renewed approval alone does not remove a runtime restriction.
+
+Detailed regression matrix, activation proof and exact-ID closure procedure:
+`references/playback-evidence-and-release-closure.md`.
 
 John expects equivalent listening requests through Telegram and the existing
 Alexa/Hermes entry point to share DJ's research, readiness and guarded dispatch

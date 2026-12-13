@@ -6,6 +6,16 @@ to the subscription storefront, not the musical culture requested. Use the
 configured account storefront when known; SE is the resolver default, not proof
 of the subscription country.
 
+A fully inspected live Apple Music album page is also sufficient song/album
+catalog evidence when it establishes the exact title, artist, catalog identity,
+storefront and relevant tracklist. Check era/language constraints independently;
+a modern compilation release date alone does not date its recordings. A second
+iTunes lookup is not mandatory after that evidence is sufficient. Unsupported
+extraction should lead to browser inspection, not repeated failed extracts.
+This is not permission to bypass an approval-blocked lookup via a new tool,
+inline Python, helper, or transport. Use sufficient already obtained evidence,
+or await the original approval when the missing fact is essential.
+
 ## Workflow
 
 1. Artist lookup, to disambiguate same-named acts:

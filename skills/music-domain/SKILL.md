@@ -11,6 +11,47 @@ operational source of truth for taste. Never derive taste from artist
 biographies, web research, assistant recommendations, recognition failures,
 playback failures, profile memory, or remembered conversations.
 
+## Execution checklist — complete the current listening task
+
+Apply this checklist before ending EVERY Alexa/HA listening turn, including
+requests arriving as `api_server` with Alexa voice provenance:
+
+1. Interpret the user's actual format constraint. "Find some German pop music
+   from the 70s" delegates selection; it does NOT require a playlist. Do not spend
+   repeated searches trying to satisfy a playlist constraint the user never gave.
+   A suitable verified compilation can be the initial collection; explain that
+   choice before sending it. Preserve language, era and all explicit limitations.
+2. Inspect live catalog identity AND contents using supported read-only tools.
+   If extraction reports a search-only backend, use the browser directly for
+   the rest of this turn. A fully inspected Apple Music album page can establish
+   album/title/artist/tracklist evidence; a redundant iTunes lookup must not
+   prevent completion. If a necessary fact remains unknown, keep researching.
+3. Respect `pending_approval` / `approval_pending`: the command did not run.
+   Do not rewrite an approval-blocked curl lookup as inline Python, execute_code,
+   a helper or another transport to achieve the same blocked operation. Await
+   approval if essential, or continue with already obtained sufficient evidence.
+   Never claim approval-blocked output was catalog evidence.
+4. Explain the chosen collection/format briefly BEFORE dispatch. Record the
+   request using real current-event IDs when available and pass its ingestion key.
+   Missing source identity is not permission to fabricate lifecycle records.
+5. Branch on the full dispatch receipt. `status: failed` with
+   `playback_verification.reason: alexa_rejected_request` is a definite selection
+   failure even when `dispatch_status: dispatched` also appears. It is not merely
+   uncertain audibility and must not lead to an audibility question or success.
+6. For a delegated selection with that definite failure, and no alternative yet
+   attempted in this incident, verify ONE distinct suitable replacement, explain
+   it and dispatch it in THIS turn. Opening the replacement page is not completion.
+   Do not stop with "I found X but Alexa couldn't find it" while an eligible
+   replacement remains available. If no qualifying alternative can be verified,
+   state that actual blocker. Exact-title requests, exhausted recovery, changed
+   authorization and repair-only turns retain their existing stop boundaries.
+7. Inspect the replacement receipt too. Finish with its actual result, not the
+   first candidate's result. Acceptance alone remains unverified audibility;
+   ask the brief audibility question only when appropriate. Never loop.
+
+Read `references/listening-completion-regressions.md` when maintaining this
+workflow; its cases are review fixtures, not real listening requests.
+
 ## Current corrections, recent selections, and appreciation
 
 Before a personalized listening recommendation, a rejection/correction, or feedback
@@ -270,6 +311,24 @@ read-only diagnostic sequence, and bounded consultation/handoff workflow.
 
 ## Follow through after dispatch
 
+### User correction: low-friction playback replies
+
+This reply policy supersedes routine audibility-question wording elsewhere in
+this skill. Do not routinely ask John to confirm he hears playback merely
+because audibility/selection telemetry is unverified or requires_user_check is
+true. Inspect and retain the uncertainty internally; state only what is known
+briefly (for example, "Sent TITLE to your Echo"). Do not claim "playing" or
+confirmed from acceptance alone. Mention uncertainty when material, without
+reflexively adding a question. Ask a single focused question only if its answer
+is genuinely necessary for a current recovery decision; otherwise leave music
+alone. After John says it works, acknowledge once and do not ask again.
+Do not append unsolicited taste/exclusion questions such as "Should I avoid
+anything?" or ask whether to avoid a failed/unverified selection. Playback
+uncertainty is not dislike. Apply already stated exclusions silently; ask about
+one only when a real unresolved constraint blocks the current request. Never
+chain an audibility question into a preference question. Keep repair feedback
+as repair feedback, not permission to play or a music-taste record.
+
 `music_playback_dispatch` now observes the target after HA accepts the command.
 Inspect `playback_verification`, not just `status: dispatched`:
 
@@ -291,6 +350,17 @@ Inspect `playback_verification`, not just `status: dispatched`:
   merely because the previous queue advanced. Otherwise say "I sent TITLE, but couldn't verify
   it started. Did the music start?" Retain dispatched as the
   lifecycle until John answers; a reported failure becomes failed, never dislike.
+
+If `reason: another_command_observed` includes `playback_state: playing` and
+`command_correlation: unverified`, say "The Echo reports TITLE by ARTIST playing,
+but I can't confirm this request started it or identify the requested playlist.
+Can you hear it?" Independently fresh media does not establish that this request started it.
+The different history entry might be a competing command or a provider-generated
+mismatch; neither is proven by this receipt. With no fresh playback observation,
+say that the request was sent but telemetry could not confirm the result; never call this a playback failure
+or automatically retry it. A later read-only player snapshot is later evidence,
+not the missing dispatch-time baseline. John's audible confirmation establishes
+audibility, not a unique playlist ID; acknowledge it without another playback test.
 
 The tool waits up to 15 seconds for fresh evidence and refreshes telemetry only.
 Do not stop at the HA acknowledgment, silently drop an unverified result, or
@@ -393,7 +463,7 @@ constraint.
 ## Catalog verification before dispatch
 
 Before emitting any play command, confirm the exact title/artist against the
-live iTunes catalog, and verify the track is actually ON the target album's
+live iTunes catalog or a fully inspected live Apple Music page, and verify the track is actually ON the target album's
 catalog tracklist (International Version tracklists differ from originals —
 e.g. Harmonium's catalog debut lacks "Un bonhomme" but has "Pour un instant").
 Full recipe + pitfalls: `references/catalog-verification.md`.
