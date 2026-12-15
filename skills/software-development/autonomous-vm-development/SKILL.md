@@ -78,7 +78,9 @@ optional installs that add approval gates to an otherwise verified commit/push.
 Keep scratch environments outside the repo; inspect and remove only newly
 generated untracked lockfiles, never the project's canonical lockfile.
 
-Pre-publication verification must distinguish portable clean-checkout/CI checks from tests that require an installed host checkout. Host integration passing locally does not prove the declared repository CI recipe passes. Provision/document the host fixture or use an explicitly separated integration gate; never hide required coverage with silent skips. When tests import `hermes_cli` (or other Hermes Agent modules), use `pytest.skip(allow_module_level=True)` or `pytest.importorskip()` to skip cleanly in CI — see `references/hermes-host-integration-test-ci-skips.md` for the two patterns, verification steps, and common pitfalls. Check live CI after publishing, report pending/failing checks, and distinguish GitHub's ready-for-review flag from merge-ready. Keep the complete PR handoff prompt rather than withholding all publication until unrelated verification work is finished.
+Distinguish portable CI from installed-host integration; provision fixtures or separate gates, never silently hide required coverage. See [host-import skip patterns](references/hermes-host-integration-test-ci-skips.md). Inspect exact-head CI after publishing; ready-for-review is not merge-ready. Preserve the complete PR handoff.
+
+Maintenance must hold one flock for the whole run with bounded controller lifetime. Create unique logs before side effects; never derive hook filenames from path-bearing argv. See [controller recovery, hook isolation, native-loader patches and private PostgreSQL verification](references/maintenance-controller-native-and-hook-verification.md).
 
 Before freezing for review, stage only the intended candidate files and run
 `git diff --cached --check`; an unstaged diff check misses initially untracked
