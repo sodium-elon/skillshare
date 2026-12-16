@@ -12,6 +12,8 @@ metadata:
 
 # Autonomous VM Development
 
+[Read-only npm holds: runtime/toolchain distinction, adapter contracts, in-memory patch guards, narrow revisit gates](references/read-only-registry-compatibility.md).
+
 ## Approval and receipt closeout
 
 Report verified fixes/blockers, not async-job chatter. Keep guidance/index; authorization≠review; no CI≠green. [Receipt gates](references/release-repair-verification.md). [Signals](references/deploy-signals.md). Proposal-only: no apply/tests; [gates](references/scoped-monitoring-closeout.md). [Fleet](references/read-only-dependency-fleet-audits.md). [CI/bots](references/dependency-maintenance-harness-integrity.md). [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).

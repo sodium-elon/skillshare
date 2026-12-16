@@ -110,7 +110,7 @@
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
-      "installed_at": "2026-12-15T04:01:11.238726916Z",
+      "installed_at": "2026-12-16T04:01:17.995005026Z",
       "file_hashes": {
         "SKILL.md": "sha256:fae8b8c38c1e647a23eb16905c2f56d8da3fed5cd99e19b17f09126f190ce403",
         "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
@@ -339,8 +339,8 @@
         "skills/engineering/triage",
         "skills/engineering/wayfinder",
         "skills/engineering/wizard",
-        "skills/in-progress/chief-of-staff",
         "skills/in-progress/claude-handoff",
+        "skills/in-progress/ea",
         "skills/in-progress/loop-me",
         "skills/in-progress/perfect-docs",
         "skills/in-progress/setup-ts-deep-modules",
