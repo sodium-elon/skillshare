@@ -12,7 +12,7 @@ metadata:
 
 # Autonomous VM Development
 
-[Read-only npm holds: runtime/toolchain distinction, adapter contracts, in-memory patch guards, narrow revisit gates](references/read-only-registry-compatibility.md).
+[Npm holds](references/read-only-registry-compatibility.md). [Review-only: hash staged+working bytes; verify gates; never auto-fix/commit](references/prepared-dependency-review.md).
 
 ## Approval and receipt closeout
 
