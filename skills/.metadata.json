@@ -110,7 +110,7 @@
     "music-domain": {
       "source": "/home/john/.hermes/profiles/music/skills/music-domain",
       "type": "local",
-      "installed_at": "2026-12-17T04:00:31.873492111Z",
+      "installed_at": "2026-12-18T04:00:37.505188247Z",
       "file_hashes": {
         "SKILL.md": "sha256:fae8b8c38c1e647a23eb16905c2f56d8da3fed5cd99e19b17f09126f190ce403",
         "references/artist-transcription-aliases.json": "sha256:8d1d4f83cf98196c259bacbfc3e6a43b26ba72bf30128f49144173e15c2f33b2",
@@ -202,14 +202,14 @@
     "skillshare": {
       "source": "https://github.com/runkids/skillshare.git/skills/skillshare",
       "type": "github-subdir",
-      "installed_at": "2026-12-17T04:00:29.836252302Z",
+      "installed_at": "2026-12-18T04:00:34.80688123Z",
       "repo_url": "https://github.com/runkids/skillshare.git",
       "subdir": "skills/skillshare",
-      "version": "4cdcb3e",
-      "tree_hash": "dc229e8e905f24ec2eaac7cdde48fed22ff5b66f",
-      "commit": "4cdcb3e2f6bc7ca2b2a6292987c1d2ad26256643",
+      "version": "1063e8d",
+      "tree_hash": "743c641bf05600ceb19671d5a9db23b38d3d1472",
+      "commit": "1063e8d72e3ca2171e1f3d657251914eb7bc3dbb",
       "file_hashes": {
-        "SKILL.md": "sha256:958a1b044f36ae7838c79e4d85f3cc1744cd4fc83719ecf86585b7fc8b346e72",
+        "SKILL.md": "sha256:fbe042a0b9914937c8a52288325ea0d954c8f7a48d34f3aaa01fdf9b91bfcf23",
         "references/TROUBLESHOOTING.md": "sha256:b77e0e5df65150659c09f440f5690269fa9167ee64c0176f7cc971e3ba1cb2b9",
         "references/audit-review.md": "sha256:8ce54d8440a56078da8d7a1849000ae985346c950de3c49164eab21049ff2924",
         "references/audit.md": "sha256:9fda8f70080703c9fe19d4b560fde6c5b332caf0993f47f8efafb726d1827e55",
@@ -225,7 +225,7 @@
         "references/plugins.md": "sha256:d4c72d368bce8c0f5735374ccfddc116fa088e99265920da464732ed00fe5ac0",
         "references/status.md": "sha256:e0bfb6459e72100af793d220a2672ebeaeca766b31c798f5ae0447e3666216d3",
         "references/sync.md": "sha256:6feaeab8731bdf7dc0a68eef9b08b4c66c42d61dd7623c47ec0fd9afec417bd5",
-        "references/targets.md": "sha256:d23be52edba613402cc1c9af838682219086ac2b4be33915f07a9044ad7e120e",
+        "references/targets.md": "sha256:4e955b5e1db2668c30961df919bacff8d7e75610c15374423cec8e6a3b19a39a",
         "references/trash.md": "sha256:2c708df8e50b415b51713bddfbdb8ea95620e35ed49110946fcfcd0047c66945",
         "scripts/run.sh": "sha256:e434ebdb7d3ae0b37c00ddc36687bc975da9e766b8cb863f9aed9a624ebbdfa9"
       }

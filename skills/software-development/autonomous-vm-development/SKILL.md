@@ -12,11 +12,11 @@ metadata:
 
 # Autonomous VM Development
 
-[Npm holds](references/read-only-registry-compatibility.md). [Review-only: hash staged+working bytes; verify gates; never auto-fix/commit](references/prepared-dependency-review.md).
+[Npm holds](references/read-only-registry-compatibility.md). [Review gates](references/prepared-dependency-review.md). Audit delivery: concise JSON + actionable findings; raw evidence separate.
 
 ## Approval and receipt closeout
 
-Report verified fixes/blockers, not async-job chatter. Keep guidance/index; authorization≠review; no CI≠green. [Receipt gates](references/release-repair-verification.md). [Signals](references/deploy-signals.md). Proposal-only: no apply/tests; [gates](references/scoped-monitoring-closeout.md). [Fleet](references/read-only-dependency-fleet-audits.md). [CI/bots](references/dependency-maintenance-harness-integrity.md). [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
+Named approval persists; review must finish. [Convergence](references/source-guidance-receipt-convergence.md). [Receipt gates](references/release-repair-verification.md). [Signals](references/deploy-signals.md). Proposal-only: no apply/tests; [gates](references/scoped-monitoring-closeout.md). [Fleet](references/read-only-dependency-fleet-audits.md). [CI/bots](references/dependency-maintenance-harness-integrity.md). [Receipt TDD/failure rules](references/deploy-receipt-repairs.md). [Provenance, lossless PR and retirement procedure](references/process-bound-release-provenance.md). Close only proven incidents; consumer repair needs real consumer evidence. [Procedure and pitfalls](references/scoped-receipt-monitoring-closeout.md).
 
 ## Unresolved issues and approvals
 
