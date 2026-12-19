@@ -12,7 +12,7 @@ metadata:
 
 # Autonomous VM Development
 
-[Npm holds](references/read-only-registry-compatibility.md). [Review gates](references/prepared-dependency-review.md). Audit delivery: concise JSON + actionable findings; raw evidence separate.
+[Decoder fixes](references/bounded-decoder-review-fixes.md): tiny RED fixtures, immutable provenance, dense-cell caps, hash-guarded JSON receipts; preserve baseline tests.
 
 ## Approval and receipt closeout
 
