@@ -883,6 +883,10 @@ and logs — avoids shell-escaping backslashes in bash.
 3. Check `.env` has the right API key
 4. **Copilot 403**: `gh auth login` tokens do NOT work for Copilot API. You must use the Copilot-specific OAuth device code flow via `hermes model` → GitHub Copilot.
 
+### Stale current-message provenance in terminal tools
+
+When `HERMES_SESSION_MESSAGE_ID` stays fixed across genuine gateway turns, compare the live session ContextVar, the constructed subprocess environment, and **real `LocalEnvironment.execute()` output across two turns on the same environment**. Testing `_make_run_env()` alone misses a later saved-shell-snapshot overwrite: bash can source an earlier `export -p` snapshot after receiving the correct new subprocess env. Cover explicit clear, engaged/unbound context, concurrent turns, quoting, and persistence of ordinary user exports. Repair through the source repository and approved release path; never manufacture a message reference, weaken importer authorization, edit task receipts, or treat a green fresh-process test as proof that an existing gateway loaded the fix. For home-isolation test failures, compare unchanged main and inspect inherited `HERMES_REAL_HOME`; isolate only the test process rather than changing saved config.
+
 ### Changes not taking effect
 - **Tools/skills:** `/reset` starts a new session with updated toolset
 - **Config changes:** In gateway: `/restart`. In CLI: exit and relaunch.

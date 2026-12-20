@@ -67,6 +67,19 @@ When a profile gets `401` or `429` errors but the same provider/key works in oth
 
 See `references/credential-pool-exhaustion.md` for the full diagnostic recipe from a real case.
 
+## Diagnostic pattern: stale message provenance blocks an authorized domain action
+
+When user consent is clear but the specialist's supported writer rejects a stale or unlinked message reference, repair provenance rather than asking for consent again. Preserve exact task scope and never fabricate a receipt, edit authorization state or bypass the importer.
+
+- Trace transport event → task-local context → constructed subprocess environment → actual shell/CLI output. A correct environment dictionary does not prove correct execution: a persistent shell snapshot can overwrite the current turn's value after process creation.
+- Build the RED test with two distinct turns on the **same terminal instance**, then verify cleared, unbound, never-engaged and concurrent context, shell quoting, normal export persistence and exit semantics.
+- Compare broad-suite failures using identical baseline/candidate collection and ordering; isolate proven inherited test-environment contamination only in the test process. Do not equate collected tests, scoped passes or interrupted runs with a passing full suite.
+- Freeze one candidate for review. A review dispatch is not approval; avoid redundant overlapping reviewers and repeated unchanged test runs while waiting. Keep John's handoff completion/blocker-focused and reserve time for verified publication.
+- Read back reviewer assignment and publication identities. An empty reviewer list after a successful CLI call needs explicit API diagnosis; a PR mention is not assignment, notification receipt or release approval. Do not silently change repository access.
+- Keep source repair, human signoff, installation, scoped reload and genuine channel receipt proof distinct. Only then recover the exact already-authorized domain action through its supported handler.
+
+Reproduction, regression matrix, baseline discipline and provenance-preserving publication fallback: `references/current-message-provenance-and-shell-snapshots.md`.
+
 ## Diagnostic pattern: Context disappears between gateway replies
 
 When a profile repeatedly asks for context it had one reply ago, treat this as a persistence investigation before blaming the model:
