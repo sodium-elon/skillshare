@@ -64,6 +64,17 @@ Before executing tools:
 
 This is a reusable configuration/verification recipe, not a permanent claim that pnpm or the host filesystem is broken. Recheck effective settings when the declared manager changes.
 
+## Reject resolver-created policy exemptions before accepting gate results
+
+Treat resolution as a transaction over manifests, the owning lockfile **and** install policy. Capture their exact baseline before an owned candidate changes, and inspect policy diffs immediately after every install/resolution, before launching gates. A successful install may have auto-added release-age exclusions; subsequent green tests do not validate that policy relaxation.
+
+1. Remove only unintended newly added exemptions, preserve existing approvals/exclusions, and retry the unchanged strict frozen install. Retain the failed attempt and its publication-time/cutoff diagnostics.
+2. If a proposed release is genuinely too young, retain the previous supported direct spec rather than adding an exemption. An already-mutated lock can keep the rejected resolution despite that manifest repair. Archive the rejected lock outside source, restore **only the owned candidate's** known-good baseline lock when no unrelated lock edits would be lost, and resolve again with the original strict-age policy. Do not reset the primary checkout, weaken peers, or overwrite concurrent work.
+3. Reinspect the complete manifest/lock/policy delta. Reproduce in empty node_modules with another empty private store, propagate the same effective store/security configuration through gates and Git hooks, rerun full gates, and obtain review bound to the final hashes.
+4. Use new immutable attempt labels and log paths. Mark earlier passing runs under relaxed policy as historical, not final proof. Correct applied-proposal and before/after receipt fields when a proposed dependency was held back; the ncu proposal is not the final installed version.
+
+This records a policy-preserving retry technique, not a permanent package exclusion or a claim that a particular release is still too young. Recheck publication times and compatibility on the next run.
+
 ## Respect ncu configuration precedence
 
 A blanket `--target latest` CLI argument can override a repository's custom `.ncurc` `target` function. Preserve raw latest-release discovery as separate evidence, but run a policy-aware ncu pass without the overriding target flag for actual proposals. Record intentional rejects/targets and independently query their current registry releases and peer constraints; hiding a package from ncu is not proof that its hold remains valid. Never use the raw discovery output as permission to replace local links or bypass documented compiler compatibility.
@@ -116,8 +127,8 @@ Where current authorization explicitly permits a tested Dependabot patch/minor m
 
 1. Pin the bot author/app identity, head SHA, dependency-only diff, update type, protection and main-push effects. Run applicable gates at that head and independently review the combined dependency delta plus prepared version bump before merging.
 2. Use `gh pr merge --squash --delete-branch --match-head-commit <tested-head>`, never `--admin`; read back the PR and authoritative main to obtain the actual merge SHA.
-3. Compare `git rev-parse <merge-sha>^{tree}` with `<tested-bot-head>^{tree}`. A squash commit has different ancestry; equal trees establish source equivalence, not an available fast-forward from the bot head.
-4. In the exclusively owned candidate, switch to a new maintenance branch at the verified squash SHA while preserving the prepared manifest-only bump. If switching reports overlap, resolve deliberately—no reset/stash/discard. Recompute final hashes, confirm equality to the independently reviewed combined snapshot, and rerun required gates before the bump commit and ordinary non-force push.
+3. Freeze two expected trees before merging: **current authoritative main plus the exact reviewed bot delta**, then that combined source plus the prepared release bump. When main still equals the bot's tested base, the first tree can equal `<tested-bot-head>^{tree}`. When an earlier verified maintenance batch has advanced main, comparing the squash tree with the old bot-head tree is wrong: it would reject legitimate retained main changes. Verify the actual squash parent equals the reviewed current main and its tree equals the first expected tree; verify the final release candidate equals the second expected tree. Compute expected trees from exact Git blobs/index fixtures or a validated in-memory Git-tree implementation, not filenames alone. Any overlapping/concurrent change requires deliberate reconciliation and renewed gates/review; old bot-head CI does not prove the combined latest-main tree.
+4. In the exclusively owned candidate, advance to the verified squash SHA while preserving the prepared manifest-only bump. If a reviewed local copy of the bot-changed file already equals the incoming blob, staging **only that exact path** can permit `git merge --ff-only` while preserving the separate unstaged version bump. Otherwise use a clean owned branch at the squash SHA and deliberately carry the reviewed bump. Resolve overlap without reset/stash/discard. Recompute final hashes, confirm equality to the independently reviewed combined snapshot, and rerun required gates before the bump commit and ordinary non-force push.
 5. Recheck remote main before pushing the bump. Concurrent advancement requires recalculating it and repeating applicable gates/review. Record both bot merge and version commit, read back final SHA/version, and reconcile primary losslessly.
 
 This sequence requires the explicit post-batch bump exception; it does not replace normal same-change SemVer requirements elsewhere.
@@ -135,6 +146,14 @@ Direct-update and bot preparation paths may store candidate metadata differently
 ## Inspect dependency-query schemas before walking parent chains
 
 `pnpm why --json` shapes vary across declared manager versions. Validate actual JSON before traversing it. One observed pnpm 12 form is an array of `{name, version, path, dependents: [...]}` nodes with `depField`, `deduped` or `circular` markers; older consumer code may expect package-root objects containing `dependencies`/`devDependencies`. An empty result from a mismatched walker is a harness error, not proof that no vulnerable parent path exists. Retain raw output, support the observed schema explicitly, and cross-check parent edges against the lockfile and current registry ranges.
+
+## Keep registry coverage, repair progress and landing completion distinct
+
+A complete manifest sweep is not completed fleet maintenance. Track independent states for registry checked, proposed, compatibility-held, prepared, gates passing, reviewed, landed and activated. Continue feasible repair work under the current authorization; do not relabel an unrun final gate, missing native prerequisite or fixable migration as an external blocker merely to close the job. If execution genuinely ends with unfinished work, explicitly mark source maintenance incomplete and preserve a concrete resumable candidate/diagnosis rather than claiming the fleet is current.
+
+For a large mixed staged/unstaged candidate, preserve its full working delta and staging intent. A separately managed, independently testable package-manager root may be extracted into a fresh latest-main sibling and landed under its own applicable release version after full scoped gates and review. That successful subset does not validate the original broad candidate or justify bumping untouched releases. Record the landed subset so resumption does not repeat its version bump or replay superseded bot work.
+
+After source changes, refresh the bot inventory once during bounded closeout: new security PRs can appear as older ones are merged or closed. Assess newly observed heads and application checks in an append-only supplement, retain the earlier timestamped assessment, and separate missing application CI from failed updater remediation. Bound the observation window rather than chasing an indefinitely changing queue.
 
 ## Bot ecosystem coverage: honest N/A versus missing work
 

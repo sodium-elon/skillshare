@@ -12,7 +12,9 @@ metadata:
 
 # Autonomous VM Development
 
-[Decoder fixes](references/bounded-decoder-review-fixes.md): tiny RED fixtures, immutable provenance, dense-cell caps, hash-guarded JSON receipts; preserve baseline tests.
+[Decoder fixes](references/bounded-decoder-review-fixes.md): RED fixtures, immutable evidence.
+
+Maintenance: [policy retries/bot trees](references/dependency-maintenance-harness-integrity.md).
 
 ## Approval and receipt closeout
 
