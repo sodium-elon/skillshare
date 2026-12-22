@@ -14,7 +14,7 @@ metadata:
 
 [Decoder fixes](references/bounded-decoder-review-fixes.md): RED fixtures, immutable evidence.
 
-Maintenance: [policy retries/bot trees](references/dependency-maintenance-harness-integrity.md).
+[Maintenance](references/dependency-maintenance-harness-integrity.md). Report-only: no helper files.
 
 ## Approval and receipt closeout
 
