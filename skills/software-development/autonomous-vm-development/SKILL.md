@@ -12,9 +12,7 @@ metadata:
 
 # Autonomous VM Development
 
-[Decoder fixes](references/bounded-decoder-review-fixes.md): RED fixtures, immutable evidence.
-
-[Maintenance](references/dependency-maintenance-harness-integrity.md). Report-only: no helper files.
+[Maintenance](references/bounded-maintenance-snapshot-verification.md): checkpoint partial work; verify deletion/mode hashes and support-floor SemVer. Report-only: no helper files.
 
 ## Approval and receipt closeout
 
