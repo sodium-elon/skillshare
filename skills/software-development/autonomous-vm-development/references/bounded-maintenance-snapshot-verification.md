@@ -26,6 +26,26 @@ Fixture-test the harness before relying on it: regular-file parity, tracked dele
 
 For split independent reviews, partition the exact frozen file set, require concrete findings and recomputed identities from each reviewer, then verify the union covers the entire set without conflicting identities. Parent verification must still establish final gate success and current index/worktree parity before landing.
 
+## Independent read-only dependency verdicts
+
+### Authority and exact evidence binding
+
+1. Treat the supplied base as the baseline. Already-landed bot/release work must not be replayed. Bind the review to the full staged changed-path set, index modes, worktree/staged blobs, saved diff, and an independently recomputed filename-to-SHA-256 map.
+2. A read-only review does not inherit maintenance execution authority: no installs, asset regeneration, mutating gates, settings/auth changes, merging or runtime activation. Review existing command receipts and logs; state explicitly that they were not independently rerun. Read-only registry GETs can establish publication times, ranges and integrity without changing the candidate.
+3. Discover matching receipts and count them programmatically. For every required gate, validate command, candidate path, exit code and independently recomputed referenced-log digest. Do not copy a manually counted total into assertions or conclusions. Evidence labels such as “isolated” are recorded claims unless the execution mechanism was independently inspected.
+4. Check fresh-store claims against both the install log (store path, reused/downloaded/added counts) and installed virtual-store metadata. A frozen install and a strict-age resolution may be separate receipts: distinguish their actual flags rather than attributing all flags to both.
+5. Create only the explicitly requested report. Use exclusive creation (`Path.open('x')`) so an earlier verdict cannot be overwritten. Validate JSON after writing and recheck candidate/prior-review hashes. Read-only mode `0444` is not filesystem-enforced immutability; describe the actual protection, and do not silently add stronger filesystem flags. If requested, return the path with a short verdict rather than an extended narrative.
+
+### pnpm lock and native-bundler verification
+
+- Parse YAML with `list(yaml.safe_load_all(...))`: pnpm can place the package-manager lock and application lock in separate documents. Check each separately. Flattening document dictionaries discards earlier importers/packages/snapshots and can hide package-manager changes.
+- Validate snapshot-to-package metadata and dependency/optional-dependency targets across each complete document. Match root manifest/importer specifiers, package-manager version and integrity, and installed virtual-store lock metadata.
+- Check new package registry integrities, incoming parent ranges and represented peer ranges using a real semver implementation. Report the checked scope precisely; graph closure is not proof that every historical registry parent declaration was revalidated.
+- Validate bundler/native families together, including each retained esbuild branch, Rolldown, Rollup, Lightning CSS and Tailwind oxide when present. Match platform binding versions and lock records, then inspect applicable installed native manifests/artifacts without executing them if review scope is read-only.
+- Merge registry dependency declarations with optional dependencies taking precedence. A package repeated in both groups is not missing merely because the lock stores it under `optionalDependencies`.
+- Exclude registry-declared `bundledDependencies`/`bundleDependencies` from required independent snapshot edges. For example, a WASM native fallback may bundle its runtime helpers; inspect the declaration before flagging absent lock edges.
+- Re-query release times and peers for compatibility holds. A newer RC being available does not prove the retained pin unsafe, nor that the newer RC is incompatible. State that the exact pin is retained pending its own compatibility/full-gate review; do not claim it is latest. A stable release with an incompatible bundler peer is a separate hold.
+
 ## Application release impact is not the dependency's major number
 
 Inspect runtime and operating-system support floors, installer behavior and user-facing compatibility—not just source API compilation. Independently versioned desktop, CLI/source and bootstrap releases may need different bumps.

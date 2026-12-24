@@ -12,7 +12,7 @@ metadata:
 
 # Autonomous VM Development
 
-[Maintenance](references/bounded-maintenance-snapshot-verification.md): checkpoint partial work; verify deletion/mode hashes and support-floor SemVer. Report-only: no helper files.
+[Maintenance/read-only review](references/bounded-maintenance-snapshot-verification.md): verify snapshot and receipt counts; preserve prior evidence. Report-only: no installs/edits; return report path.
 
 ## Approval and receipt closeout
 
@@ -40,7 +40,7 @@ For John's durable coding-expert setup — `coder` as orchestrator, specialist c
 
 Use for verified VM engineering: Git worktrees, Next.js/TanStack apps, MCP, implementation, review and real gates—not pure research. Use GitHub skills for GitHub-only work and `hermes-agent` for Hermes internals.
 
-Maintenance: preflight protections before expensive preparation; keep baselines outside test discovery; verify symlink modes and guidance bytes; preserve distinct immutable reviewer artifacts; resume failed closeout without replaying successful pushes. Verify `pnpm_config_store_dir`, script suppression and `verifyDepsBeforeRun=error` for nested commands. See [harness integrity](references/dependency-maintenance-harness-integrity.md).
+Maintenance: preflight landing policy; preserve guidance bytes, baselines and immutable reviews; never replay pushes. Verify nested pnpm store/script settings ([harness](references/dependency-maintenance-harness-integrity.md)). After removing auto-exemptions, use fresh HOME/cache plus empty store/modules. Checkpoint each phase; reserve calls for closeout: [procedure](references/dependency-policy-revalidation-and-budgeted-closeout.md).
 
 ## Operating Contract
 
