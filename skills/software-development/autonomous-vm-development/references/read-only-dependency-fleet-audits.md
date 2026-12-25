@@ -65,6 +65,15 @@ The alerts endpoint uses cursor pagination. Follow the actual `Link` header's `r
 
 Retain fetched items if a later page fails. Emit `complete: false`, HTTP evidence and a lower-bound count; never report failure/empty results as zero alerts. Assert full pagination before claiming totals. Do not broaden credential scopes to solve an unsupported pagination parameter, even if CLI diagnostics suggest a scope refresh.
 
+## Candidate-specific authorization and endpoint UNKNOWN
+
+- Compare deployment authorization records with the newly reviewed immutable candidate, not merely its repository or recovered worktree path. A record saying "this verified repair update", pending verification and not blanket approval does not authorize the next candidate. If no SHA is recorded, explicitly report that equivalence has not been established; request approval naming the exact reviewed SHA/diff and existing automatic activation. Preserve conditions such as no settings changes, no protection bypass and no local restart.
+- Distinguish source landing, registry publication and production runtime activation in both decisions and approval questions. A prior landed source commit with activation pending proves these are separate stages, not that every later push needs runtime activation approval.
+- An observed push webhook targeting a PR-notifier is notification evidence, not deployment evidence. Permission-limited hooks UNKNOWN neither proves a deploy integration nor proves none exists; it must not become an automatic fleet-wide source-push veto. Existing managed services also do not establish that Git push restarts them.
+- Native `allow_auto_merge: false` blocks native queued auto-merge, not ordinary policy-authorized verified merges. Do not prescribe enabling it or weakening protections merely to land an otherwise eligible PR.
+- A combined status of `pending` with zero statuses/checks/workflow runs means missing gate evidence, not observed running CI. If Actions and workflow registration are already enabled, do not recommend enabling them as the fix; keep the unexplained event/run gap separate from application verification.
+- For large nested JSON, inspect shape before accessing `.get`: paginated `data` can be a list and individual pagination receipts may own HTTP status rather than the top-level aggregate. Project bounded fields and read targeted full patches; never print every nested PR record or every workflow body.
+
 ## Deployment and security interpretation
 
 - Read workflow triggers, path/branch/tag filters, reusable-workflow callers, job conditions and repository guards. A Deploy workflow is not proof this fork deploys; upstream-only repository guards can make jobs inapplicable. Main-push image publication with `push: true` is a real side effect and holds landing when publication is unauthorized.
